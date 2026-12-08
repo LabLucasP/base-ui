@@ -25,3 +25,19 @@ test('links do menu lateral são links de verdade', async ({ page }) => {
   const tags = await page.locator('.hl-rail-item').evaluateAll((els) => els.map((e) => e.tagName.toLowerCase()))
   expect(tags.filter((t) => t !== 'a' && t !== 'button'), `itens do rail que não são <a>: ${tags.join(',')}`).toEqual([])
 })
+
+test.describe('sem JavaScript', () => {
+  test.use({ javaScriptEnabled: false })
+  // O estilo precisa chegar pelo HTML/CSS, sem depender do JS: senão a página pisca sem estilo a cada carregamento.
+  test('estilo completo antes do JavaScript', async ({ page }) => {
+    await page.goto(PAGES[0]!)
+    const r = await page.evaluate(() => {
+      const root = getComputedStyle(document.documentElement)
+      const shell = document.querySelector('.hl-shell')
+      const tokens = ['--font-sans', '--sp-4', '--radius-card', '--rail-w', '--bg', '--surface', '--accent']
+      return { faltando: tokens.filter((k) => !root.getPropertyValue(k).trim()), shell: shell ? getComputedStyle(shell).display : null }
+    })
+    expect(r.faltando, `variáveis ausentes sem JS (o CSS inicial está quebrado): ${r.faltando.join(', ')}`).toEqual([])
+    expect(r.shell, 'AppShell sem layout sem JS').toBe('flex')
+  })
+})

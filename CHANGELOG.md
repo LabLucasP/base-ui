@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.1 — 08/12/2026
+
+- **Tela sem estilo ao carregar no `nuxi dev`:** o auto-import do Nuxt confundia `@media` no CSS com a função `media`
+  do pacote e injetava `import { media } …` no início do CSS; o navegador descartava o primeiro bloco (fontes,
+  espaçamentos, raios, largura do menu) até o JS carregar. O layer agora exclui CSS da transformação de imports.
+  Em produção o CSS já saía correto (inline no HTML).
+- `npm run test:app` ganhou o teste “estilo completo antes do JavaScript” (página com JS desligado); falha na 0.4.0.
+
 ## 0.4.0 — 08/12/2026
 
 Correções da primeira avaliação do playground e do protótipo do app de compras:
