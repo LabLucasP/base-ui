@@ -49,3 +49,30 @@ describe('componentes', () => {
     w.unmount()
   })
 })
+
+import DataTable from '../components/data/DataTable.vue'
+import Drawer from '../components/actions/Drawer.vue'
+describe('DataTable e Drawer', () => {
+  const columns = [{ key: 'name', label: 'Nome', primary: true, sortable: true }, { key: 'total', label: 'Total', numeric: true, sortable: true }]
+  const rows = [{ id: 'nf-00000001', name: 'B', total: 5 }, { id: 'nf-00000002', name: 'A', total: 9 }, { id: 'nf-00000003', name: 'C', total: 1 }]
+  it('ordena ao clicar e marca aria-sort', async () => {
+    const w = mount(DataTable, { props: { columns, rows, rowKey: 'id' } })
+    await w.findAll('th button')[1]!.trigger('click')
+    expect(w.findAll('tbody tr td.num').map((td) => td.text())).toEqual(['9', '5', '1'])
+    expect(w.findAll('th')[1]!.attributes('aria-sort')).toBe('descending')
+    await w.findAll('th button')[0]!.trigger('click')
+    expect(w.findAll('tbody tr').map((tr) => tr.find('td').text())).toEqual(['A', 'B', 'C'])
+  })
+  it('emite select e mostra o vazio', async () => {
+    const w = mount(DataTable, { props: { columns, rows, rowKey: 'id' } })
+    await w.find('tbody tr').trigger('click')
+    expect(w.emitted('select')![0]![0]).toMatchObject({ id: 'nf-00000001' })
+    expect(mount(DataTable, { props: { columns, rows: [], rowKey: 'id', emptyText: 'Vazio aqui' } }).text()).toContain('Vazio aqui')
+  })
+  it('Drawer fecha com Esc', async () => {
+    const w = mount(Drawer, { props: { open: true, title: 'Nota' }, attachTo: document.body })
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+    expect(w.emitted('close')).toHaveLength(1)
+    w.unmount()
+  })
+})

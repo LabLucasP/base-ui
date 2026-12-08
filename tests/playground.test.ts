@@ -18,7 +18,7 @@ describe('playground', () => {
     globalThis.IntersectionObserver ??= class { observe() {} disconnect() {} unobserve() {} } as never
     URL.createObjectURL ??= () => 'blob:teste'
     const w = mount(Playground, { attachTo: document.body })
-    for (const id of ['cores', 'tipografia', 'botoes', 'icones', 'formularios', 'feedback', 'estados', 'kpis', 'graficos', 'widgets', 'formatos'])
+    for (const id of ['cores', 'tipografia', 'botoes', 'icones', 'formularios', 'feedback', 'estados', 'kpis', 'graficos', 'tabelas', 'widgets', 'formatos'])
       expect(w.find(`#${id}`).exists(), id).toBe(true)
     expect(w.findAll('.hl-icon-button').length).toBeGreaterThan(40)
     w.unmount()

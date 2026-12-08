@@ -4,7 +4,7 @@
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import {
   AppShell, AppTopBar, IconButton, StatusBadge, IdBadge, EmptyState, Card, KpiCard, Sparkline, BarList, ColumnChart, Meter,
-  WidgetRenderer, MediaPlayer, icons, toast, confirmAction, money, moneyCompact, month, date, dateTimeShort, relative, percent,
+  WidgetRenderer, MediaPlayer, DataTable, Drawer, type Column, icons, toast, confirmAction, money, moneyCompact, month, date, dateTimeShort, relative, percent,
   change, duration, number, newId, label, registerLabels, PROFILES, type Profile, type Widget, type NavItem, type IconAction,
 } from '../index'
 import type { MediaItem } from '../composables/useMedia'
@@ -29,7 +29,7 @@ const SECTIONS = [
   ['cores', 'Cores', icons.view], ['tipografia', 'Tipografia', icons.list], ['botoes', 'Botões', icons.add],
   ['icones', 'Ícones', icons.apps], ['formularios', 'Formulários', icons.edit], ['feedback', 'Avisos e diálogos', icons.notifications],
   ['estados', 'Estados e IDs', icons.history], ['kpis', 'KPIs e cards', icons.dashboard], ['graficos', 'Gráficos', icons.explore],
-  ['widgets', 'Widgets', icons.open], ['formatos', 'Formatos', icons.filter],
+  ['tabelas', 'Tabelas e detalhe', icons.receipt], ['widgets', 'Widgets', icons.open], ['formatos', 'Formatos', icons.filter],
 ] as const
 const current = ref('cores')
 const nav = computed<NavItem[]>(() => SECTIONS.map(([id, text, icon]) => ({ to: `#${id}`, label: text, icon, active: current.value === id })))
@@ -95,10 +95,27 @@ const bars = [
   { label: 'Bebidas', value: 9000, text: money(9000) }, { label: 'Higiene', value: 4000, text: money(4000) },
 ]
 
+// ---------- tabelas e detalhe ----------
+const noteColumns: Column[] = [
+  { key: 'issuer', label: 'Estabelecimento', primary: true, sortable: true },
+  { key: 'issued_at', label: 'Data', sortable: true, width: '120px' },
+  { key: 'items', label: 'Itens', numeric: true, sortable: true, width: '80px' },
+  { key: 'total', label: 'Total', numeric: true, sortable: true, width: '130px' },
+  { key: 'status', label: 'Situação', hideOnMobile: true, width: '140px' },
+  { key: 'id', label: 'ID', hideOnMobile: true, width: '130px' },
+]
+const noteRows = [
+  { id: 'nf-7c1e9a03', issuer: 'MERCADO EXEMPLO COMERCIO DE ALIMENTOS LTDA', issued_at: '2026-11-13', items: 68, total: 99795, status: 'done' },
+  { id: 'nf-0b6e44d8', issuer: 'Padaria Exemplo', issued_at: '2026-11-20', items: 4, total: 2390, status: 'done' },
+  { id: 'nf-9f3a71c2', issuer: 'Farmácia Exemplo', issued_at: '2026-10-02', items: 2, total: 5480, status: 'failed' },
+  { id: 'nf-5d0c3a9e', issuer: 'Hortifruti Exemplo', issued_at: '2026-09-28', items: 17, total: 8712, status: 'pending' },
+]
+const selectedNote = ref<(typeof noteRows)[number] | null>(null)
 // ---------- widgets ----------
 const mediaItems = ref<MediaItem[]>([])
 onMounted(() => {
   applyTheme()
+  if (new URLSearchParams(location.search).has('detalhe')) selectedNote.value = noteRows[0]! // ?detalhe abre o Drawer (testes visuais)
   mediaItems.value = [
     { id: 'pdc-9f3a71c2', title: 'Tom de teste A', subtitle: 'Playground', duration_s: 12, src: toneUrl(12, [220, 277, 330]), mime: 'audio/wav',
       chapters: [{ start_s: 0, title: 'Lá' }, { start_s: 4, title: 'Dó sustenido' }, { start_s: 8, title: 'Mi' }] },
@@ -308,6 +325,28 @@ const FORMATS: [string, string][] = [
         </Card>
         <Card title="Sparklines"><div class="hl-cluster"><Sparkline :values="[1, 3, 2, 5, 4, 6]" /><Sparkline :values="[6, 5, 4, 3, 2, 1]" :width="120" /><Sparkline :values="[2, 2]" /></div></Card>
       </div>
+    </section>
+
+    <section id="tabelas" class="pg-section">
+      <h2>Tabelas e detalhe <small class="muted">(clique numa linha; no celular a tabela vira cartões)</small></h2>
+      <DataTable :columns="noteColumns" :rows="noteRows" row-key="id" :selected-key="selectedNote?.id ?? null" :initial-sort="{ key: 'issued_at', dir: 'desc' }" @select="selectedNote = $event">
+        <template #cell-issued_at="{ value }">{{ date(String(value) + 'T12:00:00') }}</template>
+        <template #cell-total="{ value }">{{ money(Number(value)) }}</template>
+        <template #cell-status="{ value }"><StatusBadge :value="String(value)" /></template>
+        <template #cell-id="{ value }"><IdBadge :id="String(value)" /></template>
+      </DataTable>
+      <DataTable :columns="noteColumns" :rows="[]" row-key="id" empty-text="Nenhuma nota no período" />
+      <Drawer :open="!!selectedNote" :title="selectedNote?.issuer ?? ''" :subtitle="selectedNote ? `${date(selectedNote.issued_at + 'T12:00:00')} · ${money(selectedNote.total)}` : ''" @close="selectedNote = null">
+        <template #actions><IconButton :icon="icons.refresh" label="Atualizar nota" variant="ghost" tooltip-side="baixo" /></template>
+        <template v-if="selectedNote">
+          <div class="hl-cluster"><StatusBadge :value="selectedNote.status" /><IdBadge :id="selectedNote.id" /></div>
+          <div class="hl-grid">
+            <KpiCard class="w-2" label="Total" :value="money(selectedNote.total)" />
+            <KpiCard class="w-2" label="Itens" :value="String(selectedNote.items)" />
+          </div>
+          <Card title="Itens"><EmptyState text="No playground o detalhe é fictício" compact /></Card>
+        </template>
+      </Drawer>
     </section>
 
     <section id="widgets" class="pg-section">

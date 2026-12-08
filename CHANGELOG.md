@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0 — 08/12/2026
+
+- `DataTable`: tabela densa com ordenação (`aria-sort`), linha selecionada, slots por célula e, no celular, lista de cartões
+  sem rolagem lateral.
+- `Drawer`: detalhe lateral (Esc, clique fora, foco no painel); tela cheia no celular.
+- Ícones `sortAsc`, `sortDesc`, `receipt`, `store`.
+- `.hl-grid` no celular: só KPIs ficam 2×2; os demais cards usam a largura toda.
+- Playground: seção Tabelas e detalhe (`?detalhe` abre o Drawer para testes visuais).
+
 ## 0.2.0 — 08/12/2026
 
 - Playground de desenvolvimento (`npm run dev`; nas apps Nuxt, `/_ui` só com `nuxi dev`) com todos os componentes e estados:
