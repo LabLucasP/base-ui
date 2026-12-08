@@ -1,16 +1,18 @@
 <script setup lang="ts">
 // Catálogo vivo (§5.8): todos os componentes e estados, nos 5 perfis, claro/escuro.
 // Nas apps Nuxt aparece em /_design; o hub publica o seu em hub.local/design (L8).
-import { ref, watch } from 'vue'
+import { onMounted, ref, watch } from 'vue'
 import { icons, confirmAction, toast, money, month, PROFILES, type Widget } from '../index'
 const props = defineProps<{ initialProfile?: string; initialTheme?: string }>()
 const profile = ref<(typeof PROFILES)[number]>((PROFILES as readonly string[]).includes(props.initialProfile ?? '') ? props.initialProfile as (typeof PROFILES)[number] : 'rastreamento')
 const theme = ref<'sistema' | 'claro' | 'escuro'>((['claro', 'escuro'].includes(props.initialTheme ?? '') ? props.initialTheme : 'sistema') as 'sistema' | 'claro' | 'escuro')
 watch([profile, theme], () => {
+  if (typeof document === 'undefined') return // SSR: aplica no cliente
   document.documentElement.dataset.perfil = profile.value
   if (theme.value === 'sistema') delete document.documentElement.dataset.tema
   else document.documentElement.dataset.tema = theme.value
-}, { immediate: true })
+})
+onMounted(() => { profile.value = profile.value; document.documentElement.dataset.perfil = profile.value; if (theme.value !== 'sistema') document.documentElement.dataset.tema = theme.value })
 const months = ['2026-01', '2026-02', '2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09', '2026-10', '2026-11', '2026-12']
 const series = months.map((m, i) => ({ label: month(m), value: [120, 98, 143, 110, 160, 132, 171, 150, 128, 166, 190, 175][i]! }))
 const widgets: Widget[] = [

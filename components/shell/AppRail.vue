@@ -17,6 +17,7 @@ const linkProps = (to: string) => (props.link === 'a' ? { href: to } : { to })
   <nav class="hl-rail" :class="{ open }" :aria-label="`Navegação · ${appName}`">
     <div class="hl-rail-brand" :title="appName">
       <component :is="appIcon" v-if="appIcon" :size="20" aria-hidden="true" />
+      <span v-else class="hl-rail-initial" aria-hidden="true">{{ appName.charAt(0) }}</span>
       <span class="hl-rail-text">{{ appName }}</span>
     </div>
     <component :is="link" v-for="item in items" :key="item.to" v-bind="linkProps(item.to)" class="hl-rail-item"
@@ -41,6 +42,7 @@ const linkProps = (to: string) => (props.link === 'a' ? { href: to } : { to })
   padding: var(--sp-2); background: var(--surface); border-right: 1px solid var(--border); transition: width var(--dur-fast); z-index: 20; }
 .hl-rail.open { width: var(--rail-w-open); }
 .hl-rail-brand { height: 40px; display: flex; align-items: center; gap: var(--sp-3); padding: 0 10px; margin-bottom: var(--sp-2); color: var(--accent); font-weight: var(--fw-semibold); }
+.hl-rail-initial { width: 20px; text-align: center; font-size: var(--fs-16); }
 .hl-rail-item { height: 40px; display: flex; align-items: center; gap: var(--sp-3); padding: 0 10px; border-radius: var(--radius-control);
   color: var(--text-muted); text-decoration: none; background: none; border: 0; cursor: pointer; width: 100%; }
 .hl-rail-item:hover { background: var(--surface-2); color: var(--text); }

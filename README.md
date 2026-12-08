@@ -12,6 +12,12 @@ Regras de uso: [DESIGN.md](DESIGN.md). Contexto: `o documento de padronização`
 export default defineNuxtConfig({ extends: ['github:LabLucasP/homelab-ui#v0.1.0'] })
 ```
 
+Declare o perfil no HTML inicial, para não piscar a cor errada antes da hidratação:
+
+```ts
+app: { head: { htmlAttrs: { 'data-perfil': 'rastreamento', lang: 'pt-BR' } } }
+```
+
 Componentes, composables e CSS ficam disponíveis automaticamente; `/_design` mostra o catálogo.
 
 **Vue + Vite** (app de mídia, assistente): em `package.json`, `"@homelab/ui": "github:LabLucasP/homelab-ui#v0.1.0"`, e:
@@ -21,6 +27,8 @@ import '@homelab/ui/css'
 import HomelabUI from '@homelab/ui/plugin'
 createApp(App).use(HomelabUI).mount('#app')
 ```
+
+E no `index.html`: `<html lang="pt-BR" data-perfil="entretenimento">`.
 
 **Python** (backends do app de mídia e da assistente): copie `python/homelab_ids.py` (os testes usam `contracts/id-vectors.json`).
 

@@ -22,7 +22,7 @@ const contrast = (a: string, b: string) => { const [x, y] = [lum(a), lum(b)].sor
 
 describe('tokens e perfis', () => {
   it('tema base claro e escuro definem neutros e estados', () => {
-    for (const k of ['--bg', '--surface', '--text', '--text-muted', '--danger', '--warn', '--ok']) { expect(rootLight[k]).toBeTruthy(); expect(base.dark[k]).toBeTruthy() }
+    for (const k of ['--bg', '--surface', '--text', '--text-muted', '--danger', '--warn', '--ok', '--accent', '--on-accent', '--chart-1']) { expect(rootLight[k]).toBeTruthy(); expect(base.dark[k]).toBeTruthy() }
   })
   for (const p of PROFILES) {
     it(`perfil ${p}: variáveis completas e contraste AA`, () => {

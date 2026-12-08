@@ -20,7 +20,7 @@ async function copy() {
 </template>
 
 <style>
-.hl-id { font-family: var(--font-mono); font-size: var(--fs-12); background: var(--surface-2); color: var(--text);
+.hl-id { align-self: flex-start; width: fit-content; font-family: var(--font-mono); font-size: var(--fs-12); background: var(--surface-2); color: var(--text);
   border: 1px solid transparent; border-radius: var(--radius-control); padding: 1px 6px; cursor: copy; user-select: all; }
 .hl-id:hover { border-color: var(--border); }
 .hl-id .tag { color: var(--text-muted); }
