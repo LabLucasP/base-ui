@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.2 — 08/12/2026
+
+- Manifesto (`contracts/manifest.schema.json`): `icon_url` (imagem da app para o card do hub) e `favicon_url`, opcionais.
+
 ## 0.7.1 — 08/12/2026
 
 - `DetailDialog`: o corpo é contêiner de layout, como o do `Drawer` — KPIs ficavam em 4 colunas espremidas no celular.

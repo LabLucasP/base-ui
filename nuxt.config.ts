@@ -1,4 +1,4 @@
-// Porta Nuxt (layer): package.json "@homelab/ui": "github:LabLucasP/base-ui#v0.7.1" + extends: ['@homelab/ui/nuxt'].
+// Porta Nuxt (layer): package.json "@homelab/ui": "github:LabLucasP/base-ui#v0.7.2" + extends: ['@homelab/ui/nuxt'].
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 const here = (p: string) => fileURLToPath(new URL(p, import.meta.url))

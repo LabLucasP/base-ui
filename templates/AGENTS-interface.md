@@ -16,3 +16,4 @@
 
 - Detalhe de item: `DetailDialog` (diálogo central), com o ID do item na URL. Não use o `Drawer` lateral para detalhe.
 - A tela de ajustes tem o `ThemePicker` (tema por aparelho; padrão segue o sistema).
+- Ícone da app: `public/favicon.ico` (16–256 px) ligado no `<head>` e `public/icon-512.png`, publicados no manifesto como `favicon_url` e `icon_url` (o hub usa no card).
