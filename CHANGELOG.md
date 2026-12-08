@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1 — 08/12/2026
+
+- `DataTable` aceita linhas tipadas por `interface` (genérico `Row extends object`); antes exigia `Record<string, unknown>`.
+- README: no Nuxt, estender `@homelab/ui/nuxt` quando o pacote vem de `node_modules`.
+
 ## 0.3.0 — 08/12/2026
 
 - `DataTable`: tabela densa com ordenação (`aria-sort`), linha selecionada, slots por célula e, no celular, lista de cartões

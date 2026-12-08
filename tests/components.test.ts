@@ -63,6 +63,11 @@ describe('DataTable e Drawer', () => {
     await w.findAll('th button')[0]!.trigger('click')
     expect(w.findAll('tbody tr').map((tr) => tr.find('td').text())).toEqual(['A', 'B', 'C'])
   })
+  it('aceita interface sem assinatura de índice (tipagem)', () => {
+    interface Nota { id: string; name: string; total: number }
+    const linhas: Nota[] = [{ id: 'nf-00000009', name: 'Z', total: 1 }]
+    expect(mount(DataTable, { props: { columns, rows: linhas, rowKey: 'id' } }).text()).toContain('Z')
+  })
   it('emite select e mostra o vazio', async () => {
     const w = mount(DataTable, { props: { columns, rows, rowKey: 'id' } })
     await w.find('tbody tr').trigger('click')
