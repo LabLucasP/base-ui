@@ -5,7 +5,7 @@
 
 /* A grade responde à LARGURA DISPONÍVEL (container query), não à janela: a mesma grade serve
  * à página, ao Drawer e a um card largo. Containers: conteúdo do AppShell, corpo do Drawer e .hl-container. */
-.hl-shell-content, .hl-drawer .body, .hl-container { container-type: inline-size; }
+.hl-shell-content, .hl-drawer .body, .hl-detail .body, .hl-container { container-type: inline-size; }
 .hl-grid { display: grid; gap: var(--sp-4); grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .hl-grid > .w-2 { grid-column: span 2; }
 .hl-grid > .w-4 { grid-column: 1 / -1; }

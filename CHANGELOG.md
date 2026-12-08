@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.1 — 08/12/2026
+
+- `DetailDialog`: o corpo é contêiner de layout, como o do `Drawer` — KPIs ficavam em 4 colunas espremidas no celular.
+
 ## 0.7.0 — 08/12/2026
 
 - `DetailDialog`: detalhe em diálogo grande e centralizado (tela inteira no celular), mesmas props e slots do `Drawer`;

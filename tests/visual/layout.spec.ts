@@ -48,6 +48,15 @@ test('DetailDialog aberto rola até o fim e não corta a tabela de itens', async
   await expect(corpo.getByText('Fim da lista de itens')).toBeInViewport()
 })
 
+test('KPIs dentro do DetailDialog ficam em 2 colunas no celular', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'só no celular')
+  await page.goto('/?detalhe')
+  const kpis = page.locator('.hl-detail .hl-grid .hl-kpi')
+  test.skip(!(await kpis.count()), 'detalhe do playground sem KPIs')
+  const larguras = await kpis.evaluateAll((els) => els.map((e) => e.getBoundingClientRect().width))
+  for (const w of larguras) expect(w).toBeGreaterThan(140)
+})
+
 test('dica de botão na borda da tabela não é cortada nem sai da tela', async ({ page, isMobile }) => {
   test.skip(isMobile, 'dica em hover só no desktop')
   await page.goto('/')

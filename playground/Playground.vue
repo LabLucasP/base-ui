@@ -370,8 +370,10 @@ const FORMATS: [string, string][] = [
         <template v-if="selectedNote">
           <div class="hl-cluster"><StatusBadge :value="selectedNote.status" /><IdBadge :id="selectedNote.id" /></div>
           <div class="hl-grid">
-            <KpiCard class="w-2" label="Total" :value="money(selectedNote.total)" />
-            <KpiCard class="w-2" label="Itens" :value="String(selectedNote.items)" />
+            <KpiCard label="Total" :value="money(selectedNote.total)" />
+            <KpiCard label="Itens" :value="String(selectedNote.items)" />
+            <KpiCard label="Média por item" :value="money(Math.round(selectedNote.total / Math.max(selectedNote.items, 1)))" />
+            <KpiCard label="Economia possível" :value="money(1234)" />
           </div>
           <DataTable :columns="itemColumns" :rows="itemRows" row-key="id">
             <template #cell-total="{ value }">{{ money(Number(value)) }}</template>
