@@ -13,3 +13,6 @@
   não copie e altere um componente do pacote.
 - Antes de concluir uma mudança visual: testes visuais (1440 e 390 px, sem rolagem horizontal) e a checklist do
   DESIGN.md. Diga no resumo da entrega quais telas foram conferidas.
+
+- Detalhe de item: `DetailDialog` (diálogo central), com o ID do item na URL. Não use o `Drawer` lateral para detalhe.
+- A tela de ajustes tem o `ThemePicker` (tema por aparelho; padrão segue o sistema).

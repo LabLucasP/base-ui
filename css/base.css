@@ -44,6 +44,9 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
 [data-dica][data-lado="direita"]:hover::after, [data-dica][data-lado="direita"]:focus-visible::after { left: calc(100% + 8px); bottom: 50%; transform: translateY(50%); }
 /* Perto da borda direita (ex.: últimos botões da barra superior): a dica cresce para a esquerda. */
 [data-dica][data-lado="baixo-esquerda"]:hover::after, [data-dica][data-lado="baixo-esquerda"]:focus-visible::after { bottom: auto; top: calc(100% + 8px); left: auto; right: 0; transform: none; }
+/* Alinhamento automático perto das bordas: o IconButton marca data-dica-borda ao receber o ponteiro/foco. */
+[data-dica][data-dica-borda="fim"]:hover::after, [data-dica][data-dica-borda="fim"]:focus-visible::after { left: auto; right: 0; transform: none; }
+[data-dica][data-dica-borda="inicio"]:hover::after, [data-dica][data-dica-borda="inicio"]:focus-visible::after { left: 0; transform: none; }
 @keyframes hl-dica { from { opacity: 0; } to { opacity: 1; } }
 @media (hover: none) {
   [data-dica]:hover::after { content: none; }

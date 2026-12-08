@@ -37,15 +37,38 @@ test('dica do botão do topo fica dentro da tela', async ({ page, isMobile }) =>
   await semRolagemLateral(page)
 })
 
-test('Drawer aberto rola até o fim e não corta a tabela de itens', async ({ page }) => {
+test('DetailDialog aberto rola até o fim e não corta a tabela de itens', async ({ page }) => {
   await page.goto('/?detalhe')
-  const corpo = page.locator('.hl-drawer .body')
+  const corpo = page.locator('.hl-detail .body')
   await expect(corpo).toBeVisible()
   const tabela = corpo.locator('.hl-table')
   const cortada = await tabela.evaluate((el) => el.scrollHeight > el.clientHeight + 1)
-  expect(cortada, 'a tabela do Drawer encolheu e cortou linhas').toBe(false)
+  expect(cortada, 'a tabela do detalhe encolheu e cortou linhas').toBe(false)
   await corpo.evaluate((el) => el.scrollTo(0, el.scrollHeight))
   await expect(corpo.getByText('Fim da lista de itens')).toBeInViewport()
+})
+
+test('dica de botão na borda da tabela não é cortada nem sai da tela', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'dica em hover só no desktop')
+  await page.goto('/')
+  const botao = page.locator('.hl-table td:last-child .hl-icon-button').first()
+  test.skip(!(await botao.count()), 'sem botão na tabela do playground')
+  await botao.hover(); await page.waitForTimeout(700)
+  const caixa = await botao.evaluate((el) => {
+    const r = el.getBoundingClientRect(), s = getComputedStyle(el, '::after'), w = parseFloat(s.width)
+    const left = s.right !== 'auto' && s.left === 'auto' ? r.right - w : r.left + parseFloat(s.left) - (s.transform !== 'none' ? w / 2 : 0)
+    return { left, right: left + w, vw: document.documentElement.clientWidth, overflow: getComputedStyle(el.closest('.hl-table')!).overflow }
+  })
+  expect(caixa.overflow).toBe('visible')
+  expect(caixa.right).toBeLessThanOrEqual(caixa.vw)
+})
+
+test('tema escolhido é aplicado antes do primeiro desenho', async ({ page }) => {
+  await page.goto('/')
+  await page.evaluate(() => localStorage.setItem('hl-tema', 'escuro'))
+  await page.reload()
+  expect(await page.evaluate(() => document.documentElement.dataset.tema)).toBe('escuro')
+  await page.evaluate(() => localStorage.removeItem('hl-tema'))
 })
 
 test('barra inferior do celular não alarga a página', async ({ page, isMobile }) => {

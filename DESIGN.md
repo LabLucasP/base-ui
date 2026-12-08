@@ -67,3 +67,18 @@ Formatação: `useFormat()` → `money(centavos)`, `month('2026-05')` → “mai
 ## 7. Contratos
 
 `contracts/*.schema.json`: manifesto (`/.well-known/homelab-app.json`), health (`/api/v1/health`, com `maintenance` e `restart.safe`), widget, envelope de erro, evento de audit, ID. Cada app valida os seus endpoints contra esses esquemas nos testes.
+
+
+## Detalhe em diálogo central (0.7)
+
+O detalhe de um item (nota, produto, peça…) abre em **`DetailDialog`**: diálogo grande centralizado, que no celular
+ocupa a tela. Mesmas props e slots do `Drawer` (`open`, `title`, `subtitle`, `width`, slot `actions`). O `Drawer`
+lateral continua disponível, mas não é mais o padrão de detalhe. Fecha com Esc, X ou clique fora, trava a rolagem da
+página e devolve o foco a quem abriu. O item aberto fica na URL (`?nota=…`), para o link abrir direto no detalhe.
+
+## Tema claro/escuro por aparelho (0.7)
+
+Padrão: segue o sistema. A escolha (sistema · claro · escuro) fica no `localStorage` (`hl-tema`) e é aplicada no
+`<head>` antes do primeiro desenho (sem piscar). O menu lateral tem o atalho (alterna os três); a tela de ajustes de
+cada app mostra o **`ThemePicker`** — no celular o atalho do menu não aparece, então o ajuste precisa existir.
+Perfis só escuros (assistente) ignoram a escolha. Em código: `useTheme()` → `{ theme, setTheme, cycleTheme }`.

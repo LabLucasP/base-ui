@@ -4,7 +4,7 @@
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import {
   AppShell, AppTopBar, IconButton, StatusBadge, IdBadge, EmptyState, Card, KpiCard, Sparkline, BarList, ColumnChart, Meter,
-  WidgetRenderer, MediaPlayer, DataTable, Drawer, AlertBand, Tabs, EChart, type Column, type AlertItem, icons, toast, confirmAction, money, moneyCompact, month, date, dateTimeShort, relative, percent,
+  WidgetRenderer, MediaPlayer, DataTable, DetailDialog, ThemePicker, AlertBand, Tabs, EChart, type Column, type AlertItem, icons, toast, confirmAction, money, moneyCompact, month, date, dateTimeShort, relative, percent,
   change, duration, number, newId, label, registerLabels, PROFILES, type Profile, type Widget, type NavItem, type IconAction,
 } from '../index'
 import type { MediaItem } from '../composables/useMedia'
@@ -13,7 +13,8 @@ import { toneUrl } from './fake-audio'
 const props = defineProps<{ initialProfile?: string; initialTheme?: string }>()
 type Theme = 'sistema' | 'claro' | 'escuro'
 const profile = ref<Profile>((PROFILES as readonly string[]).includes(props.initialProfile ?? '') ? (props.initialProfile as Profile) : 'rastreamento')
-const theme = ref<Theme>((['claro', 'escuro'] as string[]).includes(props.initialTheme ?? '') ? (props.initialTheme as Theme) : 'sistema')
+const savedTheme = typeof localStorage === 'undefined' ? null : localStorage.getItem('hl-tema')
+const theme = ref<Theme>((['claro', 'escuro'] as string[]).includes(props.initialTheme ?? savedTheme ?? '') ? ((props.initialTheme ?? savedTheme) as Theme) : 'sistema')
 function applyTheme() {
   if (typeof document === 'undefined') return
   const root = document.documentElement
@@ -103,6 +104,7 @@ const noteColumns: Column[] = [
   { key: 'total', label: 'Total', numeric: true, sortable: true, width: '130px' },
   { key: 'status', label: 'Situação', hideOnMobile: true, width: '140px' },
   { key: 'id', label: 'ID', hideOnMobile: true, width: '130px' },
+  { key: 'acao', label: '', width: '56px' },
 ]
 const noteRows = [
   { id: 'nf-7c1e9a03', issuer: 'MERCADO EXEMPLO COMERCIO DE ALIMENTOS LTDA', issued_at: '2026-11-13', items: 68, total: 99795, status: 'done' },
@@ -136,7 +138,7 @@ const lastSelected = ref('—')
 const mediaItems = ref<MediaItem[]>([])
 onMounted(() => {
   applyTheme()
-  if (new URLSearchParams(location.search).has('detalhe')) selectedNote.value = noteRows[0]! // ?detalhe abre o Drawer (testes visuais)
+  if (new URLSearchParams(location.search).has('detalhe')) selectedNote.value = noteRows[0]! // ?detalhe abre o DetailDialog (testes visuais)
   mediaItems.value = [
     { id: 'pdc-9f3a71c2', title: 'Tom de teste A', subtitle: 'Playground', duration_s: 12, src: toneUrl(12, [220, 277, 330]), mime: 'audio/wav',
       chapters: [{ start_s: 0, title: 'Lá' }, { start_s: 4, title: 'Dó sustenido' }, { start_s: 8, title: 'Mi' }] },
@@ -257,6 +259,11 @@ const FORMATS: [string, string][] = [
       </div>
     </section>
 
+    <section id="tema" class="pg-section">
+      <h2>Tema deste aparelho <small class="muted">(ThemePicker; o menu lateral tem o atalho)</small></h2>
+      <ThemePicker />
+    </section>
+
     <section id="icones" class="pg-section">
       <h2>Ícones <small class="muted">(icon-map: mesma ação, mesmo ícone)</small></h2>
       <div class="pg-icons">
@@ -355,9 +362,10 @@ const FORMATS: [string, string][] = [
         <template #cell-total="{ value }">{{ money(Number(value)) }}</template>
         <template #cell-status="{ value }"><StatusBadge :value="String(value)" /></template>
         <template #cell-id="{ value }"><IdBadge :id="String(value)" /></template>
+        <template #cell-acao><IconButton :icon="icons.refresh" label="Reimportar esta nota na SEFAZ" size="sm" @click.stop="toast('Reimportação simulada')" /></template>
       </DataTable>
       <DataTable :columns="noteColumns" :rows="[]" row-key="id" empty-text="Nenhuma nota no período" />
-      <Drawer :open="!!selectedNote" :title="selectedNote?.issuer ?? ''" :subtitle="selectedNote ? `${date(selectedNote.issued_at + 'T12:00:00')} · ${money(selectedNote.total)}` : ''" @close="selectedNote = null">
+      <DetailDialog :open="!!selectedNote" :title="selectedNote?.issuer ?? ''" :subtitle="selectedNote ? `${date(selectedNote.issued_at + 'T12:00:00')} · ${money(selectedNote.total)}` : ''" @close="selectedNote = null">
         <template #actions><IconButton :icon="icons.refresh" label="Atualizar nota" variant="ghost" tooltip-side="baixo" /></template>
         <template v-if="selectedNote">
           <div class="hl-cluster"><StatusBadge :value="selectedNote.status" /><IdBadge :id="selectedNote.id" /></div>
@@ -370,7 +378,7 @@ const FORMATS: [string, string][] = [
           </DataTable>
           <p class="muted">Fim da lista de itens (30 linhas fictícias: o painel precisa rolar até aqui).</p>
         </template>
-      </Drawer>
+      </DetailDialog>
     </section>
 
     <section id="analise" class="pg-section">

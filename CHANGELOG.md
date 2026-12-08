@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.7.0 — 08/12/2026
+
+- `DetailDialog`: detalhe em diálogo grande e centralizado (tela inteira no celular), mesmas props e slots do `Drawer`;
+  passa a ser o padrão de detalhe (DESIGN.md). Trava a rolagem da página e devolve o foco ao fechar.
+- Tema por aparelho: `useTheme()`, `ThemePicker` (sistema · claro · escuro) e atalho no menu lateral. A escolha fica no
+  `localStorage` (`hl-tema`) e o layer Nuxt a aplica no `<head>` antes do primeiro desenho.
+- `DataTable`: sem `overflow: hidden` — as dicas dos botões nas linhas da borda eram cortadas pelo quadro.
+- `IconButton`: dica perto da borda da tela alinha pelo lado do botão em vez de centralizar e sair da tela.
+- Ícones: `themeLight`, `themeDark`, `themeSystem`, `trend`.
+
 ## 0.6.0 — 08/12/2026
 
 - `AlertBand`: faixa de alertas da home (tom com ícone, link opcional; some quando vazia).

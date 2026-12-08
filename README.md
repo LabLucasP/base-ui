@@ -9,7 +9,7 @@ Regras de uso: [DESIGN.md](DESIGN.md).
 **Nuxt**, em `nuxt.config.ts`:
 
 ```ts
-// package.json: "@homelab/ui": "github:LabLucasP/base-ui#v0.6.0"
+// package.json: "@homelab/ui": "github:LabLucasP/base-ui#v0.7.0"
 export default defineNuxtConfig({ extends: ['@homelab/ui/nuxt'] })
 ```
 
@@ -21,7 +21,7 @@ app: { head: { htmlAttrs: { 'data-perfil': 'rastreamento', lang: 'pt-BR' } } }
 
 Componentes, composables e CSS ficam disponíveis automaticamente. Com `nuxi dev`, a rota `/_ui` abre o playground; ela não existe no build de produção.
 
-**Vue + Vite** (sem Nuxt): em `package.json`, `"@homelab/ui": "github:LabLucasP/base-ui#v0.6.0"`, e:
+**Vue + Vite** (sem Nuxt): em `package.json`, `"@homelab/ui": "github:LabLucasP/base-ui#v0.7.0"`, e:
 
 ```ts
 import '@homelab/ui/css'

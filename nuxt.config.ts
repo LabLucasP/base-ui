@@ -1,9 +1,10 @@
-// Porta Nuxt (layer): package.json "@homelab/ui": "github:LabLucasP/base-ui#v0.6.0" + extends: ['@homelab/ui/nuxt'].
+// Porta Nuxt (layer): package.json "@homelab/ui": "github:LabLucasP/base-ui#v0.7.0" + extends: ['@homelab/ui/nuxt'].
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 const here = (p: string) => fileURLToPath(new URL(p, import.meta.url))
 const version = JSON.parse(readFileSync(here('./package.json'), 'utf8')).version as string
 const STYLES = ['tokens', 'base', 'layout', 'components']
+import { THEME_BOOT_SCRIPT } from './theme-boot'
 
 export default defineNuxtConfig({
   // CSS como arquivo ESTÁTICO + <link> no <head>, e não pela opção `css` (pipeline do Vite).
@@ -18,7 +19,11 @@ export default defineNuxtConfig({
     esbuild: { options: { exclude: [/node_modules[\\/](?!@homelab[\\/]ui[\\/])/] } },
     externals: { inline: ['@homelab/ui'] },
   },
-  app: { head: { link: STYLES.map((n) => ({ rel: 'stylesheet', href: `/_base-ui/${n}.css?v=${version}` })) } },
+  // O script de tema roda antes do primeiro desenho: aplica a escolha guardada (claro/escuro) sem piscar.
+  app: { head: {
+    link: STYLES.map((n) => ({ rel: 'stylesheet', href: `/_base-ui/${n}.css?v=${version}` })),
+    script: [{ innerHTML: THEME_BOOT_SCRIPT, tagPosition: 'head' }],
+  } },
   components: [{ path: here('./components'), pathPrefix: false, extensions: ['vue'] }],
   imports: { dirs: [here('./composables'), here('./i18n'), here('./icons'), here('./ids')] },
   // Pré-otimiza os ícones: sem isso o Vite reotimiza no meio do uso e o dev quebra com
