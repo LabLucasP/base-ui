@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0 — 08/12/2026
+
+- Playground de desenvolvimento (`npm run dev`; nas apps Nuxt, `/_ui` só com `nuxi dev`) com todos os componentes e estados:
+  cores lidas do perfil ativo, tipografia, matriz de botões, ícones, formulários, avisos, diálogos, estados, IDs, KPIs,
+  gráficos, todos os tipos de widget (player com áudio sintético) e formatadores.
+- **Quebra:** a página `/_design` deixou de existir; o layer não registra mais páginas em produção.
+- Correções achadas no playground: `MediaPlayer` sem capa espremia o título; no celular, os filtros do `AppTopBar`
+  empurravam o título para fora da tela (agora descem para uma segunda linha).
+
 ## 0.1.0 — 08/12/2026
 
 Primeira versão: tokens com 5 perfis (claro/escuro), base e layout; IconButton, ConfirmDialog, ToastHost, EmptyState,

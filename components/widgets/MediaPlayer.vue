@@ -18,7 +18,7 @@ function toggle() { if (!current.value) return; if (isCurrent(current.value)) to
 </script>
 
 <template>
-  <div v-if="current" class="hl-media">
+  <div v-if="current" class="hl-media" :class="{ 'has-cover': !!current.cover }">
     <img v-if="current.cover" :src="current.cover" alt="" class="cover">
     <div class="info">
       <strong :title="current.title">{{ current.title }}</strong>
@@ -35,7 +35,8 @@ function toggle() { if (!current.value) return; if (isCurrent(current.value)) to
 </template>
 
 <style>
-.hl-media { display: grid; grid-template-columns: 72px 1fr auto; gap: var(--sp-3); align-items: center; }
+.hl-media { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; }
+.hl-media.has-cover { grid-template-columns: 72px minmax(0, 1fr) auto; }
 .hl-media .cover { width: 72px; height: 72px; object-fit: cover; border-radius: var(--radius-control); }
 .hl-media .info { display: grid; gap: 2px; min-width: 0; }
 .hl-media .info strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

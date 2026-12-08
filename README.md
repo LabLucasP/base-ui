@@ -9,7 +9,7 @@ Regras de uso: [DESIGN.md](DESIGN.md). Contexto: `o documento de padronização`
 **Nuxt** (app de compras, app financeiro, app de estoque, Hub), em `nuxt.config.ts`:
 
 ```ts
-export default defineNuxtConfig({ extends: ['github:LabLucasP/homelab-ui#v0.1.0'] })
+export default defineNuxtConfig({ extends: ['github:LabLucasP/homelab-ui#v0.2.0'] })
 ```
 
 Declare o perfil no HTML inicial, para não piscar a cor errada antes da hidratação:
@@ -18,9 +18,9 @@ Declare o perfil no HTML inicial, para não piscar a cor errada antes da hidrata
 app: { head: { htmlAttrs: { 'data-perfil': 'rastreamento', lang: 'pt-BR' } } }
 ```
 
-Componentes, composables e CSS ficam disponíveis automaticamente; `/_design` mostra o catálogo.
+Componentes, composables e CSS ficam disponíveis automaticamente. Com `nuxi dev`, a rota `/_ui` abre o playground; ela não existe no build de produção.
 
-**Vue + Vite** (app de mídia, assistente): em `package.json`, `"@homelab/ui": "github:LabLucasP/homelab-ui#v0.1.0"`, e:
+**Vue + Vite** (app de mídia, assistente): em `package.json`, `"@homelab/ui": "github:LabLucasP/homelab-ui#v0.2.0"`, e:
 
 ```ts
 import '@homelab/ui/css'
@@ -38,7 +38,7 @@ E no `index.html`: `<html lang="pt-BR" data-perfil="entretenimento">`.
 npm install
 npm test               # vitest: IDs, formatadores, contratos, contraste AA dos perfis, componentes
 npm run typecheck
-npm run catalog        # catálogo em http://localhost:5173 (?perfil=assistente&tema=escuro)
+npm run dev            # playground (só desenvolvimento) em http://localhost:5180 (?perfil=assistente&tema=escuro)
 cd python && python3 -m unittest
 ```
 
