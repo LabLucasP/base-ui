@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.4 — 08/12/2026
+
+- `DataTable` no celular: o cartão da linha deixa de ser `<button>` (vira `div` com papel de botão, Enter/Espaço). Botão de ação dentro do cartão era botão dentro de botão: com SSR o navegador desmontava o aninhamento, a hidratação divergia e o toque abria a linha em vez da ação.
+
 ## 0.7.3 — 08/12/2026
 
 - Ícones: `pack` (pacote/embalagem com várias unidades) e `warning` (dado que parece errado).

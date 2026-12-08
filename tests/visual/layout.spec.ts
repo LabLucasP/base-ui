@@ -80,6 +80,16 @@ test('tema escolhido é aplicado antes do primeiro desenho', async ({ page }) =>
   await page.evaluate(() => localStorage.removeItem('hl-tema'))
 })
 
+test('cartão da tabela no celular: sem botão dentro de botão, e a ação da linha não abre o detalhe', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'só no celular')
+  await page.goto('/')
+  expect(await page.evaluate(() => document.querySelectorAll('button button, a button, button a').length)).toBe(0)
+  const acao = page.locator('.hl-table-cards .hl-icon-button').first()
+  await acao.scrollIntoViewIfNeeded(); await acao.click()
+  await expect(page.locator('.hl-toast').filter({ hasText: 'Reimportação simulada' })).toBeVisible()
+  await expect(page.locator('.hl-detail')).toHaveCount(0)
+})
+
 test('barra inferior do celular não alarga a página', async ({ page, isMobile }) => {
   test.skip(!isMobile, 'só no celular')
   await page.goto('/')

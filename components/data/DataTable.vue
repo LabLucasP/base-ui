@@ -53,12 +53,15 @@ const keyOf = (r: Row) => String(val(r, props.rowKey))
     </table>
     <ul v-if="rows.length" class="hl-table-cards">
       <li v-for="r in sorted" :key="keyOf(r)" :class="{ selected: selectedKey === keyOf(r) }">
-        <button type="button" @click="emit('select', r)">
+        <!-- div com papel de botão, não <button>: as células podem ter botões (ex.: ação da linha), e botão dentro de
+             botão é HTML inválido — o navegador desmonta o aninhamento, a hidratação diverge e o toque vai para o cartão. -->
+        <div class="hl-card-row" role="button" tabindex="0" @click="emit('select', r)"
+          @keydown.enter.self.prevent="emit('select', r)" @keydown.space.self.prevent="emit('select', r)">
           <strong><slot :name="`cell-${primary!.key}`" :row="r" :value="val(r, primary!.key)">{{ val(r, primary!.key) }}</slot></strong>
           <span v-for="c in secondary" :key="c.key" class="field" :class="{ num: c.numeric }">
             <span class="muted">{{ c.label }}</span><slot :name="`cell-${c.key}`" :row="r" :value="val(r, c.key)">{{ val(r, c.key) }}</slot>
           </span>
-        </button>
+        </div>
       </li>
     </ul>
     <EmptyState v-if="!rows.length" :text="emptyText" />
