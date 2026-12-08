@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.2 — 08/12/2026
+
+- `.hl-grid` responde à largura disponível (container queries no conteúdo do AppShell, no Drawer e em `.hl-container`),
+  não à janela: KPIs dentro do Drawer não ficam mais cortados.
+- `DataTable` no celular: números alinhados à esquerda nos cartões.
+
 ## 0.3.1 — 08/12/2026
 
 - `DataTable` aceita linhas tipadas por `interface` (genérico `Row extends object`); antes exigia `Record<string, unknown>`.

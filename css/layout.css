@@ -2,10 +2,19 @@
 .hl-stack { display: flex; flex-direction: column; gap: var(--sp-4); }
 .hl-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
 .hl-spacer { flex: 1; }
-/* Grade de cards da home: 4 colunas no desktop, 2 no celular (KPIs 2×2, V6). */
+
+/* A grade responde à LARGURA DISPONÍVEL (container query), não à janela: a mesma grade serve
+ * à página, ao Drawer e a um card largo. Containers: conteúdo do AppShell, corpo do Drawer e .hl-container. */
+.hl-shell-content, .hl-drawer .body, .hl-container { container-type: inline-size; }
 .hl-grid { display: grid; gap: var(--sp-4); grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .hl-grid > .w-2 { grid-column: span 2; }
 .hl-grid > .w-4 { grid-column: 1 / -1; }
-@media (max-width: 1100px) { .hl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hl-grid > .w-4 { grid-column: 1 / -1; } }
-/* Celular: só KPIs ficam 2×2; cards, gráficos e widgets usam a largura toda. */
-@media (max-width: 560px) { .hl-grid { gap: var(--sp-2); } .hl-grid > :not(.hl-kpi), .hl-grid > .w-2 { grid-column: 1 / -1; } }
+@container (max-width: 1000px) {
+  .hl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hl-grid > .w-4 { grid-column: 1 / -1; }
+}
+/* Estreito (celular, drawer pequeno): só KPIs ficam 2×2; cards, gráficos e widgets usam a largura toda. */
+@container (max-width: 520px) {
+  .hl-grid { gap: var(--sp-2); }
+  .hl-grid > :not(.hl-kpi), .hl-grid > .w-2 { grid-column: 1 / -1; }
+}

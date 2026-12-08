@@ -1,4 +1,4 @@
-// Porta Nuxt (layer): package.json "@homelab/ui": "github:LabLucasP/homelab-ui#v0.3.1" + extends: ['@homelab/ui/nuxt'] no nuxt.config.ts da app.
+// Porta Nuxt (layer): package.json "@homelab/ui": "github:LabLucasP/homelab-ui#v0.3.2" + extends: ['@homelab/ui/nuxt'] no nuxt.config.ts da app.
 import { fileURLToPath } from 'node:url'
 const here = (p: string) => fileURLToPath(new URL(p, import.meta.url))
 export default defineNuxtConfig({

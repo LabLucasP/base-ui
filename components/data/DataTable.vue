@@ -87,6 +87,7 @@ const keyOf = (r: Row) => String(val(r, props.rowKey))
   .hl-table-cards strong { grid-column: 1 / -1; }
   .hl-table-cards .field { display: grid; font-size: var(--fs-13); min-width: 0; }
   .hl-table-cards .field .muted { font-size: var(--fs-12); }
+  .hl-table-cards .field.num { text-align: left; } /* no cartão, número alinhado à esquerda (à direita parecia centralizado) */
   .hl-table-cards li.selected { background: var(--accent-soft); }
 }
 </style>
