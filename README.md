@@ -9,7 +9,7 @@ Regras de uso: [DESIGN.md](DESIGN.md). Contexto: `o documento de padronização`
 **Nuxt** (app de compras, app financeiro, app de estoque, Hub), em `nuxt.config.ts`:
 
 ```ts
-// package.json: "@homelab/ui": "github:LabLucasP/homelab-ui#v0.3.2"
+// package.json: "@homelab/ui": "github:LabLucasP/homelab-ui#v0.4.0"
 export default defineNuxtConfig({ extends: ['@homelab/ui/nuxt'] })
 ```
 
@@ -21,7 +21,7 @@ app: { head: { htmlAttrs: { 'data-perfil': 'rastreamento', lang: 'pt-BR' } } }
 
 Componentes, composables e CSS ficam disponíveis automaticamente. Com `nuxi dev`, a rota `/_ui` abre o playground; ela não existe no build de produção.
 
-**Vue + Vite** (app de mídia, assistente): em `package.json`, `"@homelab/ui": "github:LabLucasP/homelab-ui#v0.3.2"`, e:
+**Vue + Vite** (app de mídia, assistente): em `package.json`, `"@homelab/ui": "github:LabLucasP/homelab-ui#v0.4.0"`, e:
 
 ```ts
 import '@homelab/ui/css'
@@ -39,6 +39,7 @@ E no `index.html`: `<html lang="pt-BR" data-perfil="entretenimento">`.
 npm install
 npm test               # vitest: IDs, formatadores, contratos, contraste AA dos perfis, componentes
 npm run typecheck
+npm run test:visual    # Playwright com o Chrome da máquina: rolagem lateral, dicas, Drawer (390 e 1366 px)
 npm run dev            # playground (só desenvolvimento) em http://localhost:5180 (?perfil=assistente&tema=escuro)
 cd python && python3 -m unittest
 ```

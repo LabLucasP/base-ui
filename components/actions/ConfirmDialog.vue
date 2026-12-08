@@ -25,17 +25,3 @@ watch(() => confirmState.current, async (req) => {
   </dialog>
 </template>
 
-<style>
-.hl-dialog { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius-card);
-  padding: var(--sp-6); width: min(400px, calc(100% - 32px)); box-shadow: var(--shadow); }
-.hl-dialog::backdrop { background: var(--overlay); }
-.hl-dialog h2 { margin-bottom: var(--sp-2); }
-.hl-dialog menu { display: flex; justify-content: flex-end; gap: var(--sp-2); padding: 0; margin: var(--sp-6) 0 0; }
-/* Botão com texto: só para a ação primária de formulário/diálogo (§5.1). */
-.hl-button { min-height: var(--control-h); padding: 0 var(--sp-4); border-radius: var(--radius-control); border: 1px solid var(--border);
-  background: var(--surface); color: var(--text); font-weight: var(--fw-semibold); cursor: pointer; }
-.hl-button:hover { background: var(--surface-2); }
-.hl-button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-.hl-button.primary:hover { background: var(--accent-strong); }
-.hl-button.danger { background: var(--danger); border-color: var(--danger); color: var(--surface); }
-</style>

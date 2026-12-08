@@ -24,9 +24,3 @@ onMounted(() => { document.documentElement.dataset.perfil = props.profile })
   </div>
 </template>
 
-<style>
-.hl-shell { display: flex; min-height: 100dvh; }
-.hl-shell-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.hl-shell-content { width: 100%; max-width: var(--content-max); margin: 0 auto; padding: var(--sp-6); display: flex; flex-direction: column; gap: var(--sp-4); }
-@media (max-width: 760px) { .hl-shell-content { padding: var(--sp-3) var(--sp-3) calc(var(--rail-w) + var(--sp-4)); } }
-</style>

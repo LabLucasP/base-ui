@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.4.0 — 08/12/2026
+
+Correções da primeira avaliação do playground e do protótipo do app de compras:
+
+- Dicas só existem enquanto aparecem: invisíveis, ainda ocupavam espaço e criavam **rolagem lateral** perto da borda.
+  Na barra superior abrem para baixo e, nas ações à direita, crescem para a esquerda (`tooltipSide: 'baixo-esquerda'`).
+- Barra inferior do celular nunca fica mais larga que a tela; com mais de 6 itens, rola por dentro.
+- Estilos dos componentes saem dos SFCs para `css/components.css` (carregado com `@homelab/ui/css` / layer):
+  a tela não aparece mais sem layout por um instante (conteúdo abaixo do menu) no `nuxi dev`.
+- `AppRail`: `link` recebe o componente (NuxtLink/RouterLink importado); texto vira `<a>` com aviso. Endereços externos
+  usam sempre `<a>`. Antes, `link="NuxtLink"` gerava uma tag crua e os links não funcionavam.
+- `Drawer`: o conteúdo rola até o fim; a tabela de itens não encolhe mais nem corta linhas.
+- Campos desabilitados distinguíveis (fundo, texto esmaecido, borda tracejada).
+- Layer pré-otimiza `@lucide/vue` (evita “Failed to fetch dynamically imported module” no dev).
+- Testes visuais com Playwright (`npm run test:visual`, Chrome da máquina): sem rolagem lateral em 390 e 1366 px nos
+  5 perfis, dica do topo dentro da tela, Drawer rolando até o fim, barra inferior. Conferidos: falham na 0.3.2.
+
 ## 0.3.2 — 08/12/2026
 
 - `.hl-grid` responde à largura disponível (container queries no conteúdo do AppShell, no Drawer e em `.hl-container`),

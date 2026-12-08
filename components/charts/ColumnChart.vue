@@ -24,13 +24,3 @@ const w = computed(() => 100 / Math.max(1, props.items.length))
   </figure>
 </template>
 
-<style>
-.hl-columns { position: relative; margin: 0; }
-.hl-columns svg { width: 100%; display: block; overflow: visible; }
-.hl-columns .base { stroke: var(--grid); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.hl-columns .mark { fill: var(--chart-1); transition: opacity var(--dur-fast); outline: none; }
-.hl-columns .mark.dim { opacity: .45; }
-.hl-columns .axis { display: flex; justify-content: space-between; color: var(--text-muted); font-size: var(--fs-12); margin-top: 6px; }
-.hl-columns .tip { position: absolute; top: -6px; transform: translate(-50%, -100%); background: var(--tooltip-bg); color: var(--tooltip-text);
-  font-size: var(--fs-12); padding: 4px 8px; border-radius: var(--radius-control); white-space: nowrap; pointer-events: none; z-index: 5; }
-</style>

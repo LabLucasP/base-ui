@@ -34,15 +34,3 @@ function toggle() { if (!current.value) return; if (isCurrent(current.value)) to
   </div>
 </template>
 
-<style>
-.hl-media { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; }
-.hl-media.has-cover { grid-template-columns: 72px minmax(0, 1fr) auto; }
-.hl-media .cover { width: 72px; height: 72px; object-fit: cover; border-radius: var(--radius-control); }
-.hl-media .info { display: grid; gap: 2px; min-width: 0; }
-.hl-media .info strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.hl-media .info input[type=range] { width: 100%; min-height: auto; padding: 0; accent-color: var(--accent); }
-.hl-media .time { font-size: var(--fs-12); }
-.hl-media .queue { grid-column: 1 / -1; list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; max-height: 120px; overflow: auto; }
-.hl-media .queue button { width: 100%; text-align: left; background: none; border: 0; padding: 4px 6px; border-radius: var(--radius-control); color: var(--text-muted); cursor: pointer; }
-.hl-media .queue button:hover, .hl-media .queue button.on { background: var(--surface-2); color: var(--text); }
-</style>

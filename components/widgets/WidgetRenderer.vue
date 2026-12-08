@@ -55,19 +55,3 @@ const title = computed(() => (props.appName ? `${props.appName} · ${props.widge
   </Card>
 </template>
 
-<style>
-.hl-widget-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-2); font-size: var(--fs-13); }
-.hl-widget-list li { display: flex; justify-content: space-between; gap: var(--sp-3); }
-.hl-widget-list a { color: var(--text); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.hl-widget-list a:hover { color: var(--accent); }
-.hl-widget-alert { display: flex; align-items: baseline; gap: var(--sp-2); }
-.hl-widget-alert strong { font-size: var(--fs-28); }
-.hl-widget-alert.warn strong { color: var(--warn); } .hl-widget-alert.danger strong { color: var(--danger); } .hl-widget-alert.info strong { color: var(--info); }
-.hl-widget-table { width: 100%; border-collapse: collapse; font-size: var(--fs-13); }
-.hl-widget-table th { text-align: left; color: var(--text-muted); font-weight: var(--fw-medium); border-bottom: 1px solid var(--border); padding: 4px 6px; }
-.hl-widget-table td { border-bottom: 1px solid var(--grid); padding: 4px 6px; }
-.hl-widget-table .num { text-align: right; font-variant-numeric: tabular-nums; }
-.hl-widget-link { display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-3); border-radius: var(--radius-control);
-  background: var(--accent-soft); color: var(--accent); text-decoration: none; font-weight: var(--fw-semibold); }
-.hl-widget-link:hover { background: var(--accent); color: var(--on-accent); }
-</style>

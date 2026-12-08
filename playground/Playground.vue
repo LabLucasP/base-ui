@@ -111,6 +111,8 @@ const noteRows = [
   { id: 'nf-5d0c3a9e', issuer: 'Hortifruti Exemplo', issued_at: '2026-09-28', items: 17, total: 8712, status: 'pending' },
 ]
 const selectedNote = ref<(typeof noteRows)[number] | null>(null)
+const itemColumns: Column[] = [{ key: 'descricao', label: 'Descrição', primary: true }, { key: 'qtd', label: 'Qtd.', numeric: true, width: '70px' }, { key: 'total', label: 'Total', numeric: true, width: '110px' }]
+const itemRows = Array.from({ length: 30 }, (_, i) => ({ id: `nfi-${(i + 1).toString(16).padStart(8, '0')}`, descricao: `Item fictício ${i + 1}`, qtd: (i % 4) + 1, total: 199 * (i + 3) }))
 // ---------- widgets ----------
 const mediaItems = ref<MediaItem[]>([])
 onMounted(() => {
@@ -344,7 +346,10 @@ const FORMATS: [string, string][] = [
             <KpiCard class="w-2" label="Total" :value="money(selectedNote.total)" />
             <KpiCard class="w-2" label="Itens" :value="String(selectedNote.items)" />
           </div>
-          <Card title="Itens"><EmptyState text="No playground o detalhe é fictício" compact /></Card>
+          <DataTable :columns="itemColumns" :rows="itemRows" row-key="id">
+            <template #cell-total="{ value }">{{ money(Number(value)) }}</template>
+          </DataTable>
+          <p class="muted">Fim da lista de itens (30 linhas fictícias: o painel precisa rolar até aqui).</p>
         </template>
       </Drawer>
     </section>

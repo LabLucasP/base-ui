@@ -65,29 +65,3 @@ const keyOf = (r: Row) => String(val(r, props.rowKey))
   </div>
 </template>
 
-<style>
-.hl-table { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card); overflow: hidden; }
-.hl-table table { width: 100%; border-collapse: collapse; font-size: var(--fs-13); }
-.hl-table th { text-align: left; font-weight: var(--fw-medium); color: var(--text-muted); background: var(--surface-2); padding: 8px 12px; white-space: nowrap; }
-.hl-table th button { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
-.hl-table th button:focus-visible { outline: 2px solid var(--accent); }
-.hl-table td { padding: 8px 12px; border-top: 1px solid var(--grid); }
-.hl-table .num { text-align: right; font-variant-numeric: tabular-nums; }
-.hl-table th.num button { flex-direction: row-reverse; }
-.hl-table tbody tr { cursor: pointer; }
-.hl-table tbody tr:hover { background: var(--surface-2); }
-.hl-table tbody tr.selected { background: var(--accent-soft); }
-.hl-table tbody tr:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-.hl-table-cards { display: none; list-style: none; margin: 0; padding: 0; }
-@media (max-width: 760px) {
-  .hl-table table { display: none; }
-  .hl-table-cards { display: block; }
-  .hl-table-cards li + li { border-top: 1px solid var(--grid); }
-  .hl-table-cards button { all: unset; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 4px var(--sp-3); padding: var(--sp-3); cursor: pointer; overflow-wrap: anywhere; }
-  .hl-table-cards strong { grid-column: 1 / -1; }
-  .hl-table-cards .field { display: grid; font-size: var(--fs-13); min-width: 0; }
-  .hl-table-cards .field .muted { font-size: var(--fs-12); }
-  .hl-table-cards .field.num { text-align: left; } /* no cartão, número alinhado à esquerda (à direita parecia centralizado) */
-  .hl-table-cards li.selected { background: var(--accent-soft); }
-}
-</style>

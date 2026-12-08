@@ -12,8 +12,3 @@ withDefaults(defineProps<{ icon?: Component; text: string; compact?: boolean }>(
   </div>
 </template>
 
-<style>
-.hl-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--sp-2);
-  color: var(--text-muted); text-align: center; padding: var(--sp-6) var(--sp-4); }
-.hl-empty.compact { flex-direction: row; padding: var(--sp-2) 0; justify-content: flex-start; text-align: left; font-size: var(--fs-13); }
-</style>

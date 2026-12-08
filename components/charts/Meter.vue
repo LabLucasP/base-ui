@@ -17,10 +17,3 @@ const level = computed(() => {
   </div>
 </template>
 
-<style>
-.hl-meter { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--sp-3); color: var(--text-muted); font-size: var(--fs-13); }
-.hl-meter .track { height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
-.hl-meter .fill { display: block; height: 100%; min-width: 2px; border-radius: 0 4px 4px 0; }
-.hl-meter .fill.ok { background: var(--ok); } .hl-meter .fill.warn { background: var(--warn); } .hl-meter .fill.danger { background: var(--danger); }
-.hl-meter .value { text-align: right; min-width: 3ch; }
-</style>

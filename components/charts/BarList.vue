@@ -17,12 +17,3 @@ const top = computed(() => props.max ?? Math.max(1, ...shown.value.map((i) => i.
   </ul>
 </template>
 
-<style>
-.hl-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-2); }
-.hl-bars li { display: grid; grid-template-columns: minmax(72px, 32%) 1fr auto; align-items: center; gap: var(--sp-3); font-size: var(--fs-13); }
-.hl-bars .label { color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-decoration: none; }
-.hl-bars a.label:hover { color: var(--text); }
-.hl-bars .track { height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
-.hl-bars .fill { display: block; height: 100%; min-width: 2px; background: var(--chart-1); border-radius: 0 4px 4px 0; }
-.hl-bars .value { text-align: right; }
-</style>

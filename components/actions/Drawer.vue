@@ -19,21 +19,10 @@ watch(() => props.open, async (v) => { if (v) { await nextTick(); panel.value?.f
       <header>
         <div class="titles"><h2>{{ title }}</h2><p v-if="subtitle" class="muted">{{ subtitle }}</p></div>
         <slot name="actions" />
-        <IconButton :icon="icons.close" label="Fechar" variant="ghost" tooltip-side="baixo" @click="emit('close')" />
+        <IconButton :icon="icons.close" label="Fechar" variant="ghost" tooltip-side="baixo-esquerda" @click="emit('close')" />
       </header>
       <div class="body"><slot /></div>
     </aside>
   </Teleport>
 </template>
 
-<style>
-.hl-drawer-bg { position: fixed; inset: 0; background: var(--overlay); z-index: var(--z-drawer); }
-.hl-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(var(--drawer-w), 100vw); z-index: calc(var(--z-drawer) + 1);
-  background: var(--surface); border-left: 1px solid var(--border); box-shadow: var(--shadow); display: flex; flex-direction: column; outline: none; }
-.hl-drawer > header { display: flex; align-items: flex-start; gap: var(--sp-2); padding: var(--sp-4); border-bottom: 1px solid var(--border); }
-.hl-drawer .titles { flex: 1; min-width: 0; }
-.hl-drawer .titles h2 { overflow-wrap: anywhere; }
-.hl-drawer .titles p { font-size: var(--fs-13); margin-top: 2px; }
-.hl-drawer .body { flex: 1; overflow: auto; padding: var(--sp-4); display: flex; flex-direction: column; gap: var(--sp-4); }
-@media (max-width: 760px) { .hl-drawer { border-left: 0; } }
-</style>
