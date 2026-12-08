@@ -1,6 +1,6 @@
 {
   "name": "@homelab/ui",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Padrão visual e contratos comuns das apps do homelab (layer Nuxt + plugin Vue).",
   "private": true,
   "type": "module",

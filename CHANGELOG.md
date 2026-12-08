@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.2 — 08/12/2026
+
+- **Correção real da tela sem estilo no `nuxt dev`** (a 0.4.1 não resolvia): num layer em `node_modules`, o Nuxt inclui
+  todos os arquivos do pacote na injeção de auto-imports *antes* de qualquer `exclude`, inclusive o CSS (até `h` do
+  Vue era injetado). O layer agora serve `css/*.css` como arquivos estáticos em `/_homelab-ui/` e os coloca com
+  `<link>` no `<head>`; o CSS chega intacto antes do primeiro desenho, no dev e em produção.
+  Apps Vite continuam com `import '@homelab/ui/css'`.
+
 ## 0.4.1 — 08/12/2026
 
 - **Tela sem estilo ao carregar no `nuxi dev`:** o auto-import do Nuxt confundia `@media` no CSS com a função `media`
