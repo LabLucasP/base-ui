@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://homelab/contracts/id.schema.json",
+  "title": "ID do homelab",
+  "description": "<tag>-<8 hexadecimais aleatórios>. Tag de 2 a 4 letras, registrada em id-tags.json (§4.6).",
+  "type": "string",
+  "pattern": "^[a-z]{2,4}-[0-9a-f]{8}$"
+}

@@ -1,0 +1,38 @@
+# homelab-ui
+
+Padrão visual e contratos comuns das apps do homelab: variáveis com perfis de cor, componentes Vue, formatadores,
+rótulos, IDs (`tag-xxxxxxxx`) e esquemas JSON (manifesto, health, widget, erro, audit).
+Regras de uso: [DESIGN.md](DESIGN.md). Contexto: `o documento de padronização`.
+
+## Usar
+
+**Nuxt** (app de compras, app financeiro, app de estoque, Hub), em `nuxt.config.ts`:
+
+```ts
+export default defineNuxtConfig({ extends: ['github:LabLucasP/homelab-ui#v0.1.0'] })
+```
+
+Componentes, composables e CSS ficam disponíveis automaticamente; `/_design` mostra o catálogo.
+
+**Vue + Vite** (app de mídia, assistente): em `package.json`, `"@homelab/ui": "github:LabLucasP/homelab-ui#v0.1.0"`, e:
+
+```ts
+import '@homelab/ui/css'
+import HomelabUI from '@homelab/ui/plugin'
+createApp(App).use(HomelabUI).mount('#app')
+```
+
+**Python** (backends do app de mídia e da assistente): copie `python/homelab_ids.py` (os testes usam `contracts/id-vectors.json`).
+
+## Desenvolver
+
+```sh
+npm install
+npm test               # vitest: IDs, formatadores, contratos, contraste AA dos perfis, componentes
+npm run typecheck
+npm run catalog        # catálogo em http://localhost:5173 (?perfil=assistente&tema=escuro)
+cd python && python3 -m unittest
+```
+
+Versionamento semântico. Mudança que quebra só em versão maior, com nota de migração no CHANGELOG. Cada app fixa
+a versão e atualiza como tarefa própria.

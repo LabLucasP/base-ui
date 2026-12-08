@@ -1,0 +1,61 @@
+{
+  "name": "@homelab/ui",
+  "version": "0.1.0",
+  "description": "Padrão visual e contratos comuns das apps do homelab (layer Nuxt + plugin Vue).",
+  "private": true,
+  "type": "module",
+  "main": "./nuxt.config.ts",
+  "exports": {
+    ".": "./index.ts",
+    "./plugin": "./plugin.ts",
+    "./nuxt": "./nuxt.config.ts",
+    "./css": "./css/index.css",
+    "./css/*": "./css/*",
+    "./ids": "./ids/ids.ts",
+    "./format": "./composables/useFormat.ts",
+    "./labels": "./i18n/labels.pt-BR.ts",
+    "./icons": "./icons/icon-map.ts",
+    "./contracts/*": "./contracts/*",
+    "./components/*": "./components/*"
+  },
+  "files": [
+    "index.ts",
+    "plugin.ts",
+    "nuxt.config.ts",
+    "css",
+    "components",
+    "composables",
+    "icons",
+    "i18n",
+    "ids",
+    "python",
+    "contracts",
+    "pages",
+    "DESIGN.md",
+    "templates"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json",
+    "catalog": "vite --config vite.catalog.config.ts",
+    "catalog:build": "vite build --config vite.catalog.config.ts"
+  },
+  "peerDependencies": {
+    "@lucide/vue": ">=1.30.0",
+    "vue": "^3.4.0"
+  },
+  "devDependencies": {
+    "@lucide/vue": "^1.30.0",
+    "@types/node": "^20.19.43",
+    "@vitejs/plugin-vue": "^5.2.0",
+    "@vue/test-utils": "^2.4.6",
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "happy-dom": "^15.11.0",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.0",
+    "vue": "^3.5.0",
+    "vue-tsc": "^2.2.0"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://homelab/contracts/manifest.schema.json",
+  "title": "Manifesto da app (GET /.well-known/homelab-app.json)",
+  "type": "object",
+  "required": ["manifest_version", "id", "name", "description", "icon", "profile", "url", "health"],
+  "properties": {
+    "manifest_version": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+    "name": { "type": "string" },
+    "description": { "type": "string" },
+    "icon": { "type": "string", "description": "Nome do ícone Lucide em kebab-case (ex.: cpu)." },
+    "profile": { "enum": ["rastreamento", "entretenimento", "arquivos", "assistente", "sistema"] },
+    "url": { "type": "string", "format": "uri" },
+    "health": { "type": "string" },
+    "api": { "type": "string" },
+    "openapi": { "type": "string" },
+    "mcp": { "type": ["string", "null"], "description": "null quando a app não expõe MCP (ex.: assistente, D33)." },
+    "widgets": { "type": "string" },
+    "repository": { "type": "string" }
+  },
+  "additionalProperties": false
+}

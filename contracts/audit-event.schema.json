@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://homelab/contracts/audit-event.schema.json",
+  "title": "Evento de audit (§6.2) — gravado na mesma transação da alteração",
+  "type": "object",
+  "required": ["id", "occurred_at", "actor_kind", "actor_label", "channel", "operation", "entity_type"],
+  "properties": {
+    "id": { "$ref": "id.schema.json" },
+    "occurred_at": { "type": "string", "format": "date-time" },
+    "actor_token_id": { "oneOf": [{ "$ref": "id.schema.json" }, { "type": "null" }] },
+    "actor_label": { "type": "string", "description": "Ex.: “Codex · desktop”, “Celular de casa”, “Codex · desktop via hub”." },
+    "actor_kind": { "enum": ["agent", "person", "service", "device"] },
+    "via": { "type": ["string", "null"], "description": "Intermediário, ex.: hub (delegação)." },
+    "channel": { "enum": ["ui", "api", "mcp"] },
+    "client": { "type": ["string", "null"] },
+    "request_id": { "oneOf": [{ "$ref": "id.schema.json" }, { "type": "null" }] },
+    "operation": { "type": "string", "pattern": "^[a-z_]+\\.[a-z_]+$" },
+    "entity_type": { "type": "string" },
+    "entity_id": { "oneOf": [{ "$ref": "id.schema.json" }, { "type": "null" }] },
+    "batch_id": { "oneOf": [{ "$ref": "id.schema.json" }, { "type": "null" }] },
+    "before": { "type": ["object", "null"] },
+    "after": { "type": ["object", "null"] },
+    "reason": { "type": ["string", "null"] }
+  },
+  "additionalProperties": false
+}

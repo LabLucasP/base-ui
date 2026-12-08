@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://homelab/contracts/health.schema.json",
+  "title": "Health padronizado (GET /api/v1/health)",
+  "type": "object",
+  "required": ["status", "code_version", "started_at"],
+  "properties": {
+    "status": { "enum": ["ok", "degraded", "maintenance", "down"] },
+    "code_version": { "type": "string", "minLength": 7 },
+    "started_at": { "type": "string", "format": "date-time" },
+    "database": {
+      "type": "object",
+      "properties": { "ok": { "type": "boolean" }, "migrations": { "type": "integer" }, "size_bytes": { "type": "integer" } },
+      "required": ["ok"]
+    },
+    "last_backup_at": { "type": ["string", "null"], "format": "date-time" },
+    "tls_expires_at": { "type": ["string", "null"], "format": "date-time" },
+    "maintenance": {
+      "type": ["object", "null"],
+      "required": ["starts_at", "reason"],
+      "properties": { "starts_at": { "type": "string", "format": "date-time" }, "expected_back_at": { "type": ["string", "null"], "format": "date-time" }, "reason": { "type": "string" } }
+    },
+    "restart": {
+      "type": "object",
+      "required": ["safe"],
+      "properties": { "safe": { "type": "boolean" }, "reason": { "type": "string" }, "next_safe_at": { "type": ["string", "null"], "format": "date-time" } }
+    },
+    "checks": {
+      "type": "array",
+      "items": { "type": "object", "required": ["name", "status"], "properties": { "name": { "type": "string" }, "status": { "enum": ["ok", "degraded", "down"] }, "detail": { "type": "string" } } }
+    }
+  }
+}

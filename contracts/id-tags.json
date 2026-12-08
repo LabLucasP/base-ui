@@ -1,0 +1,189 @@
+{
+  "$comment": "Registro global de tags de ID (D39: únicas em todo o homelab). Prefixos de segredo de token (gl_, pg_, ps_...) usam sublinhado e não entram aqui.",
+  "tags": {
+    "aud": {
+      "app": "*",
+      "entity": "evento de audit"
+    },
+    "lot": {
+      "app": "*",
+      "entity": "lote"
+    },
+    "tok": {
+      "app": "*",
+      "entity": "registro de token"
+    },
+    "vis": {
+      "app": "*",
+      "entity": "visão salva"
+    },
+    "wdg": {
+      "app": "*",
+      "entity": "widget"
+    },
+    "req": {
+      "app": "*",
+      "entity": "requisição"
+    },
+    "rev": {
+      "app": "*",
+      "entity": "revisão"
+    },
+    "nf": {
+      "app": "compras",
+      "entity": "nota (NFC-e)"
+    },
+    "nfi": {
+      "app": "compras",
+      "entity": "item da nota"
+    },
+    "prd": {
+      "app": "compras",
+      "entity": "produto"
+    },
+    "alt": {
+      "app": "compras",
+      "entity": "alternativa"
+    },
+    "gct": {
+      "app": "compras",
+      "entity": "categoria de compra"
+    },
+    "emi": {
+      "app": "compras",
+      "entity": "emitente (estabelecimento)"
+    },
+    "cmp": {
+      "app": "financas",
+      "entity": "compromisso"
+    },
+    "lan": {
+      "app": "financas",
+      "entity": "lançamento"
+    },
+    "crt": {
+      "app": "financas",
+      "entity": "cartão"
+    },
+    "fat": {
+      "app": "financas",
+      "entity": "fatura"
+    },
+    "ren": {
+      "app": "financas",
+      "entity": "renda"
+    },
+    "inv": {
+      "app": "financas",
+      "entity": "investimento"
+    },
+    "fct": {
+      "app": "financas",
+      "entity": "categoria financeira"
+    },
+    "pc": {
+      "app": "estoque",
+      "entity": "peça"
+    },
+    "loc": {
+      "app": "estoque",
+      "entity": "local"
+    },
+    "est": {
+      "app": "estoque",
+      "entity": "item de estoque"
+    },
+    "mov": {
+      "app": "estoque",
+      "entity": "movimento"
+    },
+    "prj": {
+      "app": "estoque",
+      "entity": "projeto"
+    },
+    "pct": {
+      "app": "estoque",
+      "entity": "categoria de peça"
+    },
+    "mrc": {
+      "app": "estoque",
+      "entity": "marcador (tag)"
+    },
+    "fab": {
+      "app": "estoque",
+      "entity": "fabricante"
+    },
+    "frn": {
+      "app": "estoque",
+      "entity": "fornecedor"
+    },
+    "doc": {
+      "app": "estoque",
+      "entity": "documento"
+    },
+    "arq": {
+      "app": "estoque",
+      "entity": "arquivo"
+    },
+    "pdc": {
+      "app": "midia",
+      "entity": "produção"
+    },
+    "fx": {
+      "app": "midia",
+      "entity": "faixa"
+    },
+    "job": {
+      "app": "midia",
+      "entity": "job"
+    },
+    "nch": {
+      "app": "midia",
+      "entity": "nicho"
+    },
+    "can": {
+      "app": "midia",
+      "entity": "canal"
+    },
+    "vid": {
+      "app": "midia",
+      "entity": "vídeo publicado"
+    },
+    "snp": {
+      "app": "midia",
+      "entity": "medição de métricas"
+    },
+    "avl": {
+      "app": "midia",
+      "entity": "avaliação"
+    },
+    "reg": {
+      "app": "assistente",
+      "entity": "registro/memória"
+    },
+    "cnv": {
+      "app": "assistente",
+      "entity": "conversa"
+    },
+    "fal": {
+      "app": "assistente",
+      "entity": "fala"
+    },
+    "cur": {
+      "app": "assistente",
+      "entity": "curadoria"
+    },
+    "dcm": {
+      "app": "assistente",
+      "entity": "documento"
+    },
+    "app": {
+      "app": "painel",
+      "entity": "app registrada"
+    },
+    "pnl": {
+      "app": "painel",
+      "entity": "painel"
+    }
+  }
+}

@@ -1,0 +1,200 @@
+/*
+ * homelab-ui · tokens.css — FONTE ÚNICA das variáveis visuais do homelab.
+ *
+ * Uso: <html data-perfil="rastreamento">. O tema segue o sistema (prefers-color-scheme);
+ * data-tema="claro|escuro" no <html> força um tema. Perfis só com tema escuro
+ * (assistente) ignoram o claro.
+ *
+ * Regras (DESIGN.md):
+ *  - Neutros, tipografia, espaço, raio e cores de ESTADO são comuns a todos os perfis.
+ *    Exceção declarada: o perfil assistente (assistente) mantém os próprios neutros (D32).
+ *  - O perfil só define acento, escalas de gráfico e o tom das superfícies escuras.
+ *  - Nenhuma app define cor fora daqui.
+ */
+
+/* ---------- Comum: tipografia, espaço, raio, sombra ---------- */
+:root {
+  --font-sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --fs-12: 0.75rem; --fs-13: 0.8125rem; --fs-14: 0.875rem; --fs-16: 1rem; --fs-20: 1.25rem; --fs-28: 1.75rem;
+  --fw-regular: 400; --fw-medium: 500; --fw-semibold: 600;
+  --lh-tight: 1.2; --lh-base: 1.45;
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-6: 24px; --sp-8: 32px;
+  --radius-control: 6px; --radius-card: 10px; --radius-pill: 999px;
+  --control-h: 36px; --icon-size: 18px;
+  --rail-w: 56px; --rail-w-open: 220px; --topbar-h: 52px; --content-max: 1440px;
+  --dur-fast: 120ms; --dur-tooltip: 300ms;
+  --z-tooltip: 50; --z-drawer: 40; --z-dialog: 60; --z-toast: 70;
+}
+
+/* ---------- Tema claro (padrão) ---------- */
+:root {
+  color-scheme: light;
+  --bg: #f6f7f8;
+  --surface: #ffffff;
+  --surface-2: #f0f2f4;
+  --border: #dde2e6;
+  --grid: #e8ecef;
+  --text: #1c2329;
+  --text-muted: #5c6873;
+  --shadow: 0 1px 2px rgb(16 24 40 / 0.06), 0 1px 3px rgb(16 24 40 / 0.08);
+  --overlay: rgb(16 24 40 / 0.45);
+  /* estados: iguais em todos os perfis (sempre com ícone ou texto) */
+  --danger: #b42318; --danger-soft: #fde8e7;
+  --warn: #b54708;   --warn-soft: #fef0e6;
+  --ok: #067647;     --ok-soft: #e3f4ec;
+  --info: #175cd3;   --info-soft: #e6eefc;
+  --tooltip-bg: #1c2329; --tooltip-text: #ffffff;
+}
+
+/* ---------- Tema escuro: segue o sistema, ou forçado ---------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) {
+    color-scheme: dark;
+    --bg: #0f1216; --surface: #161a20; --surface-2: #1d222a; --border: #2a313b; --grid: #232933;
+    --text: #e6e9ef; --text-muted: #96a0ad;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.4);
+    --overlay: rgb(0 0 0 / 0.6);
+    --danger: #ff8f8f; --danger-soft: #3a1d22;
+    --warn: #ffc85c;   --warn-soft: #3a3020;
+    --ok: #56e0c4;     --ok-soft: #173a33;
+    --info: #8fc4ff;   --info-soft: #1b2a3d;
+    --tooltip-bg: #e8ecf8; --tooltip-text: #0a0f1e;
+  }
+}
+:root[data-tema="escuro"] {
+  color-scheme: dark;
+  --bg: #0f1216; --surface: #161a20; --surface-2: #1d222a; --border: #2a313b; --grid: #232933;
+  --text: #e6e9ef; --text-muted: #96a0ad;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4);
+  --overlay: rgb(0 0 0 / 0.6);
+  --danger: #ff8f8f; --danger-soft: #3a1d22;
+  --warn: #ffc85c;   --warn-soft: #3a3020;
+  --ok: #56e0c4;     --ok-soft: #173a33;
+  --info: #8fc4ff;   --info-soft: #1b2a3d;
+  --tooltip-bg: #e8ecf8; --tooltip-text: #0a0f1e;
+}
+
+/* =================================================================
+ * PERFIS. Cada bloco: claro (padrão) e escuro (@media + data-tema).
+ * Variáveis: --accent, --accent-strong, --accent-soft, --on-accent,
+ *            --chart-1..8, --chart-seq-1..5, e no escuro o tom das superfícies.
+ * ================================================================= */
+
+/* ---------- rastreamento · verde (app de compras, app financeiro, app de estoque) ---------- */
+[data-perfil="rastreamento"] {
+  --accent: #1d6048; --accent-strong: #154a37; --accent-soft: #e4efe8; --on-accent: #ffffff;
+  --chart-1: #1d6048; --chart-2: #3b82c4; --chart-3: #c4732d; --chart-4: #8a5cc2;
+  --chart-5: #c2456b; --chart-6: #2a9d8f; --chart-7: #a88b2c; --chart-8: #6b7785;
+  --chart-seq-1: #e4efe8; --chart-seq-2: #a9cdb8; --chart-seq-3: #6aa585; --chart-seq-4: #33795b; --chart-seq-5: #154a37;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"])[data-perfil="rastreamento"] {
+    --bg: #0e1311; --surface: #151c19; --surface-2: #1b2420; --border: #283530; --grid: #212c27;
+    --accent: #4cc38a; --accent-strong: #74d6a5; --accent-soft: #1a3329; --on-accent: #06140e;
+    --chart-1: #4cc38a; --chart-2: #6fb2ff; --chart-3: #f0a35e; --chart-4: #b892ff;
+    --chart-5: #ff8fae; --chart-6: #4fd1c5; --chart-7: #e3c55b; --chart-8: #9aa6b2;
+    --chart-seq-1: #1a3329; --chart-seq-2: #22543f; --chart-seq-3: #2f7d5c; --chart-seq-4: #44a878; --chart-seq-5: #74d6a5;
+  }
+}
+:root[data-tema="escuro"][data-perfil="rastreamento"] {
+  --bg: #0e1311; --surface: #151c19; --surface-2: #1b2420; --border: #283530; --grid: #212c27;
+  --accent: #4cc38a; --accent-strong: #74d6a5; --accent-soft: #1a3329; --on-accent: #06140e;
+  --chart-1: #4cc38a; --chart-2: #6fb2ff; --chart-3: #f0a35e; --chart-4: #b892ff;
+  --chart-5: #ff8fae; --chart-6: #4fd1c5; --chart-7: #e3c55b; --chart-8: #9aa6b2;
+  --chart-seq-1: #1a3329; --chart-seq-2: #22543f; --chart-seq-3: #2f7d5c; --chart-seq-4: #44a878; --chart-seq-5: #74d6a5;
+}
+
+/* ---------- entretenimento · azul (app de mídia) ---------- */
+[data-perfil="entretenimento"] {
+  --accent: #1d5fa8; --accent-strong: #164a84; --accent-soft: #e3edf8; --on-accent: #ffffff;
+  --chart-1: #1d5fa8; --chart-2: #8a5cc2; --chart-3: #c4732d; --chart-4: #2a9d8f;
+  --chart-5: #c2456b; --chart-6: #3b8a3e; --chart-7: #a88b2c; --chart-8: #6b7785;
+  --chart-seq-1: #e3edf8; --chart-seq-2: #a8c6e8; --chart-seq-3: #6a9fd6; --chart-seq-4: #2f76c0; --chart-seq-5: #164a84;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"])[data-perfil="entretenimento"] {
+    --bg: #0d0f13; --surface: #151820; --surface-2: #1c2029; --border: #272c37; --grid: #20242d;
+    --text: #e6e9ef; --text-muted: #8d96a5;
+    --accent: #7fd8ff; --accent-strong: #a8e5ff; --accent-soft: #1f3550; --on-accent: #06131c;
+    --chart-1: #7fd8ff; --chart-2: #c58bff; --chart-3: #f0a35e; --chart-4: #6fd39a;
+    --chart-5: #f2788f; --chart-6: #e3c55b; --chart-7: #4fd1c5; --chart-8: #9aa6b2;
+    --chart-seq-1: #1f3550; --chart-seq-2: #24507a; --chart-seq-3: #3478a8; --chart-seq-4: #55a8d6; --chart-seq-5: #a8e5ff;
+  }
+}
+:root[data-tema="escuro"][data-perfil="entretenimento"] {
+  --bg: #0d0f13; --surface: #151820; --surface-2: #1c2029; --border: #272c37; --grid: #20242d;
+  --text: #e6e9ef; --text-muted: #8d96a5;
+  --accent: #7fd8ff; --accent-strong: #a8e5ff; --accent-soft: #1f3550; --on-accent: #06131c;
+  --chart-1: #7fd8ff; --chart-2: #c58bff; --chart-3: #f0a35e; --chart-4: #6fd39a;
+  --chart-5: #f2788f; --chart-6: #e3c55b; --chart-7: #4fd1c5; --chart-8: #9aa6b2;
+  --chart-seq-1: #1f3550; --chart-seq-2: #24507a; --chart-seq-3: #3478a8; --chart-seq-4: #55a8d6; --chart-seq-5: #a8e5ff;
+}
+
+/* ---------- arquivos · carmim (futuras) ---------- */
+[data-perfil="arquivos"] {
+  --accent: #a3204a; --accent-strong: #821a3b; --accent-soft: #f8e4ea; --on-accent: #ffffff;
+  --chart-1: #a3204a; --chart-2: #3b82c4; --chart-3: #c4732d; --chart-4: #2a9d8f;
+  --chart-5: #8a5cc2; --chart-6: #3b8a3e; --chart-7: #a88b2c; --chart-8: #6b7785;
+  --chart-seq-1: #f8e4ea; --chart-seq-2: #e8a9bd; --chart-seq-3: #d46a8c; --chart-seq-4: #b8325f; --chart-seq-5: #821a3b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"])[data-perfil="arquivos"] {
+    --bg: #130f11; --surface: #1c1619; --surface-2: #241c20; --border: #372a30; --grid: #2c2227;
+    --accent: #ff7aa2; --accent-strong: #ffa3bf; --accent-soft: #3d1c28; --on-accent: #1c0710;
+    --chart-1: #ff7aa2; --chart-2: #6fb2ff; --chart-3: #f0a35e; --chart-4: #4fd1c5;
+    --chart-5: #b892ff; --chart-6: #6fd39a; --chart-7: #e3c55b; --chart-8: #9aa6b2;
+    --chart-seq-1: #3d1c28; --chart-seq-2: #6a2a42; --chart-seq-3: #a33d62; --chart-seq-4: #d65a85; --chart-seq-5: #ffa3bf;
+  }
+}
+:root[data-tema="escuro"][data-perfil="arquivos"] {
+  --bg: #130f11; --surface: #1c1619; --surface-2: #241c20; --border: #372a30; --grid: #2c2227;
+  --accent: #ff7aa2; --accent-strong: #ffa3bf; --accent-soft: #3d1c28; --on-accent: #1c0710;
+  --chart-1: #ff7aa2; --chart-2: #6fb2ff; --chart-3: #f0a35e; --chart-4: #4fd1c5;
+  --chart-5: #b892ff; --chart-6: #6fd39a; --chart-7: #e3c55b; --chart-8: #9aa6b2;
+  --chart-seq-1: #3d1c28; --chart-seq-2: #6a2a42; --chart-seq-3: #a33d62; --chart-seq-4: #d65a85; --chart-seq-5: #ffa3bf;
+}
+
+/* ---------- sistema · grafite / cinza azulado (painel agregador) ---------- */
+[data-perfil="sistema"] {
+  --accent: #3b4f6b; --accent-strong: #2c3c52; --accent-soft: #e6ebf2; --on-accent: #ffffff;
+  --chart-1: #3b4f6b; --chart-2: #3b82c4; --chart-3: #c4732d; --chart-4: #2a9d8f;
+  --chart-5: #8a5cc2; --chart-6: #c2456b; --chart-7: #a88b2c; --chart-8: #6b7785;
+  --chart-seq-1: #e6ebf2; --chart-seq-2: #b4c1d3; --chart-seq-3: #8094b0; --chart-seq-4: #536a8a; --chart-seq-5: #2c3c52;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"])[data-perfil="sistema"] {
+    --bg: #0f1217; --surface: #171b22; --surface-2: #1e232c; --border: #2b323d; --grid: #242a33;
+    --accent: #a9bad3; --accent-strong: #c9d5e6; --accent-soft: #252e3b; --on-accent: #0c1118;
+    --chart-1: #a9bad3; --chart-2: #6fb2ff; --chart-3: #f0a35e; --chart-4: #4fd1c5;
+    --chart-5: #b892ff; --chart-6: #ff8fae; --chart-7: #e3c55b; --chart-8: #7f8a96;
+    --chart-seq-1: #252e3b; --chart-seq-2: #3a4757; --chart-seq-3: #566a82; --chart-seq-4: #7f95b1; --chart-seq-5: #c9d5e6;
+  }
+}
+:root[data-tema="escuro"][data-perfil="sistema"] {
+  --bg: #0f1217; --surface: #171b22; --surface-2: #1e232c; --border: #2b323d; --grid: #242a33;
+  --accent: #a9bad3; --accent-strong: #c9d5e6; --accent-soft: #252e3b; --on-accent: #0c1118;
+  --chart-1: #a9bad3; --chart-2: #6fb2ff; --chart-3: #f0a35e; --chart-4: #4fd1c5;
+  --chart-5: #b892ff; --chart-6: #ff8fae; --chart-7: #e3c55b; --chart-8: #7f8a96;
+  --chart-seq-1: #252e3b; --chart-seq-2: #3a4757; --chart-seq-3: #566a82; --chart-seq-4: #7f95b1; --chart-seq-5: #c9d5e6;
+}
+
+/* ---------- assistente · violeta (assistente) — SÓ tema escuro, paleta atual da assistente (D32, D35) ---------- */
+/* html:root[...] vence :root[data-tema="escuro"] e o @media escuro: a assistente é sempre escura. */
+html:root[data-perfil="assistente"] {
+  color-scheme: dark;
+  --bg: #0a0f1e; --surface: #121a2e; --surface-2: #1a2440; --border: #26324f; --grid: #222c47;
+  --text: #e8ecf8; --text-muted: #9aa6c4;
+  --shadow: 0 10px 30px rgb(0 0 0 / 0.5);
+  --overlay: rgb(0 0 0 / 0.65);
+  --danger: #ff8f8f; --danger-soft: #2a1820;
+  --warn: #ffc85c;   --warn-soft: #3a3020;
+  --ok: #56e0c4;     --ok-soft: #10302a;
+  --info: #8fd8ff;   --info-soft: #1a2a40;
+  --tooltip-bg: #e8ecf8; --tooltip-text: #0a0f1e;
+  --accent: #8f7cff; --accent-strong: #a594ff; --accent-soft: #2a2f63; --on-accent: #0d0b1f;
+  --chart-1: #8f7cff; --chart-2: #56e0c4; --chart-3: #ffc85c; --chart-4: #8fd8ff;
+  --chart-5: #ffb0e0; --chart-6: #ffc48a; --chart-7: #b9c3ff; --chart-8: #9aa6c4;
+  --chart-seq-1: #2a2f63; --chart-seq-2: #443d8f; --chart-seq-3: #6a5cff; --chart-seq-4: #8f7cff; --chart-seq-5: #c8bdff;
+  --radius-card: 16px;
+}

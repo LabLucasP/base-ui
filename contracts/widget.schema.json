@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://homelab/contracts/widget.schema.json",
+  "title": "Widget (GET /api/v1/widgets/{id}) — só leitura, sem iframe",
+  "type": "object",
+  "required": ["id", "title", "type", "data"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$", "description": "Id estável do widget no catálogo da app (não é ID de registro)." },
+    "title": { "type": "string" },
+    "type": { "type": "string" },
+    "link": { "type": "string", "description": "Tela da app já filtrada." },
+    "sizes": { "type": "array", "items": { "enum": ["1x1", "2x1", "2x2"] } },
+    "refresh_s": { "type": "integer", "minimum": 10 },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "data": { "type": "object" }
+  },
+  "allOf": [
+    { "if": { "properties": { "type": { "const": "kpi" } } }, "then": { "properties": { "data": { "required": ["value"], "properties": { "value": { "type": "string" }, "unit": { "type": "string" }, "delta": { "type": "number" }, "delta_good": { "enum": ["up", "down"] }, "spark": { "type": "array", "items": { "type": "number" } } } } } } },
+    { "if": { "properties": { "type": { "const": "timeseries" } } }, "then": { "properties": { "data": { "required": ["points"], "properties": { "points": { "type": "array", "items": { "type": "object", "required": ["label", "value"] } } } } } } },
+    { "if": { "properties": { "type": { "const": "bar" } } }, "then": { "properties": { "data": { "required": ["items"], "properties": { "items": { "type": "array", "items": { "type": "object", "required": ["label", "value"] } } } } } } },
+    { "if": { "properties": { "type": { "const": "list" } } }, "then": { "properties": { "data": { "required": ["items"], "properties": { "items": { "type": "array", "items": { "type": "object", "required": ["label"] } } } } } } },
+    { "if": { "properties": { "type": { "const": "alert" } } }, "then": { "properties": { "data": { "required": ["severity", "count", "text"], "properties": { "severity": { "enum": ["info", "warn", "danger"] }, "count": { "type": "integer" } } } } } },
+    { "if": { "properties": { "type": { "const": "progress" } } }, "then": { "properties": { "data": { "required": ["items"], "properties": { "items": { "type": "array", "items": { "type": "object", "required": ["label", "value", "text"], "properties": { "value": { "type": "number", "minimum": 0, "maximum": 1 } } } } } } } } },
+    { "if": { "properties": { "type": { "const": "table" } } }, "then": { "properties": { "data": { "required": ["columns", "rows"] } } } },
+    { "if": { "properties": { "type": { "const": "media" } } }, "then": { "properties": { "data": { "required": ["items"], "properties": { "items": { "type": "array", "items": { "type": "object", "required": ["id", "title", "src"], "properties": { "id": { "$ref": "id.schema.json" }, "src": { "type": "string" }, "chapters": { "type": "array", "items": { "type": "object", "required": ["start_s", "title"] } } } } } } } } } },
+    { "if": { "properties": { "type": { "const": "link" } } }, "then": { "properties": { "data": { "required": ["href", "text"] } } } }
+  ]
+}

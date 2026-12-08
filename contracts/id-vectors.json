@@ -1,0 +1,35 @@
+{
+  "$comment": "Casos de teste compartilhados por ids.ts e homelab_ids.py. invalid: parse devolve nulo. normalize: entrada de pessoa → ID canônico.",
+  "valid": [
+    "rpt-50c5c0eb",
+    "pc-9f3a71c2",
+    "loc-0b6e44d8",
+    "aud-5d0c3a9e",
+    "fx-00000000"
+  ],
+  "invalid": [
+    "pc_9f3a71c2",
+    "p-9f3a71c2",
+    "pecas-9f3a71c2",
+    "pc-9f3a71c",
+    "pc-9f3a71c2x",
+    "pc-9g3a71c2",
+    "bh-6031",
+    "3b89d6fa-6759-48bc-b74d-2d8c1b73d145",
+    ""
+  ],
+  "normalize": [
+    [
+      "  PC-9F3A71C2 ",
+      "pc-9f3a71c2"
+    ],
+    [
+      "Loc-0B6E44D8",
+      "loc-0b6e44d8"
+    ],
+    [
+      "PC-9F3A71C2",
+      "pc-9f3a71c2"
+    ]
+  ]
+}

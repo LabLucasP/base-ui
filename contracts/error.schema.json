@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://homelab/contracts/error.schema.json",
+  "title": "Envelope de erro",
+  "type": "object",
+  "required": ["error"],
+  "properties": {
+    "error": {
+      "type": "object",
+      "required": ["code", "message"],
+      "properties": {
+        "code": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$", "description": "Estável, para máquina: not_found, validation_failed, conflict, app_maintenance..." },
+        "message": { "type": "string", "description": "Para pessoas, em português." },
+        "details": {},
+        "request_id": { "$ref": "id.schema.json" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
