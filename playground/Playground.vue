@@ -4,7 +4,7 @@
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import {
   AppShell, AppTopBar, IconButton, StatusBadge, IdBadge, EmptyState, Card, KpiCard, Sparkline, BarList, ColumnChart, Meter,
-  WidgetRenderer, MediaPlayer, DataTable, Drawer, type Column, icons, toast, confirmAction, money, moneyCompact, month, date, dateTimeShort, relative, percent,
+  WidgetRenderer, MediaPlayer, DataTable, Drawer, AlertBand, Tabs, EChart, type Column, type AlertItem, icons, toast, confirmAction, money, moneyCompact, month, date, dateTimeShort, relative, percent,
   change, duration, number, newId, label, registerLabels, PROFILES, type Profile, type Widget, type NavItem, type IconAction,
 } from '../index'
 import type { MediaItem } from '../composables/useMedia'
@@ -29,7 +29,7 @@ const SECTIONS = [
   ['cores', 'Cores', icons.view], ['tipografia', 'Tipografia', icons.list], ['botoes', 'Botões', icons.add],
   ['icones', 'Ícones', icons.apps], ['formularios', 'Formulários', icons.edit], ['feedback', 'Avisos e diálogos', icons.notifications],
   ['estados', 'Estados e IDs', icons.history], ['kpis', 'KPIs e cards', icons.dashboard], ['graficos', 'Gráficos', icons.explore],
-  ['tabelas', 'Tabelas e detalhe', icons.receipt], ['widgets', 'Widgets', icons.open], ['formatos', 'Formatos', icons.filter],
+  ['tabelas', 'Tabelas e detalhe', icons.receipt], ['analise', 'Alertas, abas e ECharts', icons.explore], ['widgets', 'Widgets', icons.open], ['formatos', 'Formatos', icons.filter],
 ] as const
 const current = ref('cores')
 const nav = computed<NavItem[]>(() => SECTIONS.map(([id, text, icon]) => ({ to: `#${id}`, label: text, icon, active: current.value === id })))
@@ -113,6 +113,25 @@ const noteRows = [
 const selectedNote = ref<(typeof noteRows)[number] | null>(null)
 const itemColumns: Column[] = [{ key: 'descricao', label: 'Descrição', primary: true }, { key: 'qtd', label: 'Qtd.', numeric: true, width: '70px' }, { key: 'total', label: 'Total', numeric: true, width: '110px' }]
 const itemRows = Array.from({ length: 30 }, (_, i) => ({ id: `nfi-${(i + 1).toString(16).padStart(8, '0')}`, descricao: `Item fictício ${i + 1}`, qtd: (i % 4) + 1, total: 199 * (i + 3) }))
+// ---------- alertas, abas, ECharts ----------
+const alertItems: AlertItem[] = [
+  { id: 'falha', tone: 'danger', text: '1 nota não importada', to: '#tabelas' },
+  { id: 'categoria', tone: 'warn', text: '93% do gasto sem categoria' },
+  { id: 'diferenca', tone: 'info', text: '13 notas com diferença entre total e itens', to: '#tabelas' },
+]
+const tab = ref('pendentes')
+const tabs = [{ id: 'pendentes', label: 'Pendentes', count: 132, icon: icons.notifications }, { id: 'produtos', label: 'Produtos', count: 314 }, { id: 'alternativas', label: 'Alternativas', count: 121 }]
+const echartOption = computed(() => ({
+  tooltip: { trigger: 'axis' }, legend: { top: 0 },
+  xAxis: { type: 'category', data: MONTHS.map((m) => month(m)) },
+  yAxis: { type: 'value', axisLabel: { formatter: (v: number) => moneyCompact(v) } },
+  series: [
+    { name: 'Mercearia', type: 'bar', stack: 'total', data: VALUES.map((v) => Math.round(v * 0.6)) },
+    { name: 'Hortifruti', type: 'bar', stack: 'total', data: VALUES.map((v) => Math.round(v * 0.25)) },
+    { name: 'Limpeza', type: 'bar', stack: 'total', data: VALUES.map((v) => Math.round(v * 0.15)) },
+  ],
+}))
+const lastSelected = ref('—')
 // ---------- widgets ----------
 const mediaItems = ref<MediaItem[]>([])
 onMounted(() => {
@@ -352,6 +371,18 @@ const FORMATS: [string, string][] = [
           <p class="muted">Fim da lista de itens (30 linhas fictícias: o painel precisa rolar até aqui).</p>
         </template>
       </Drawer>
+    </section>
+
+    <section id="analise" class="pg-section">
+      <h2>Alertas, abas e ECharts</h2>
+      <AlertBand :items="alertItems" />
+      <AlertBand :items="[]" /><span class="muted">(faixa vazia não aparece)</span>
+      <Tabs v-model="tab" :tabs="tabs" label="Organização dos produtos" />
+      <p class="muted">Aba ativa: <strong>{{ tab }}</strong> (setas ← → trocam de aba)</p>
+      <Card title="ECharts · barras empilhadas por categoria (cores do perfil)">
+        <EChart :option="echartOption" description="Gasto mensal por categoria" :height="280" @select="lastSelected = `${$event.seriesName} · ${$event.name}`" />
+        <p class="muted">Último clique: {{ lastSelected }}</p>
+      </Card>
     </section>
 
     <section id="widgets" class="pg-section">

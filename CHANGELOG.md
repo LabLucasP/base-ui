@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.0 — 08/12/2026
+
+- `AlertBand`: faixa de alertas da home (tom com ícone, link opcional; some quando vazia).
+- `Tabs`: abas com contador, navegação por setas, `v-model`.
+- `EChart`: gráfico ECharts com as cores e fontes do perfil ativo, mesclando o tema por chave (o `option` da tela não
+  apaga as cores) e refazendo as cores quando o tema ou o perfil mudam. Carregado só no navegador; `echarts` é
+  dependência opcional (`npm install echarts` na app que usa).
+- Playground: seção “Alertas, abas e ECharts”.
+
 ## 0.5.2 — 08/12/2026
 
 - Layer Nuxt: o servidor (Nitro) transpila e embute `@homelab/ui` no bundle (`externals.inline`). Sem isso, importar

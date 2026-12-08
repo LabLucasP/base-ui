@@ -9,7 +9,7 @@ Regras de uso: [DESIGN.md](DESIGN.md).
 **Nuxt**, em `nuxt.config.ts`:
 
 ```ts
-// package.json: "@homelab/ui": "github:LabLucasP/base-ui#v0.5.2"
+// package.json: "@homelab/ui": "github:LabLucasP/base-ui#v0.6.0"
 export default defineNuxtConfig({ extends: ['@homelab/ui/nuxt'] })
 ```
 
@@ -21,7 +21,7 @@ app: { head: { htmlAttrs: { 'data-perfil': 'rastreamento', lang: 'pt-BR' } } }
 
 Componentes, composables e CSS ficam disponíveis automaticamente. Com `nuxi dev`, a rota `/_ui` abre o playground; ela não existe no build de produção.
 
-**Vue + Vite** (sem Nuxt): em `package.json`, `"@homelab/ui": "github:LabLucasP/base-ui#v0.5.2"`, e:
+**Vue + Vite** (sem Nuxt): em `package.json`, `"@homelab/ui": "github:LabLucasP/base-ui#v0.6.0"`, e:
 
 ```ts
 import '@homelab/ui/css'
@@ -30,6 +30,8 @@ createApp(App).use(HomelabUI).mount('#app')
 ```
 
 E no `index.html`: `<html lang="pt-BR" data-perfil="entretenimento">`.
+
+Gráficos de análise (`EChart`): instale `echarts` na app (dependência opcional do pacote).
 
 **Python** (backends em Python): copie `python/homelab_ids.py` (os testes usam `contracts/id-vectors.json`).
 

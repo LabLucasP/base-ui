@@ -81,3 +81,22 @@ describe('DataTable e Drawer', () => {
     w.unmount()
   })
 })
+
+import AlertBand from '../components/data/AlertBand.vue'
+import Tabs from '../components/actions/Tabs.vue'
+describe('AlertBand e Tabs', () => {
+  it('AlertBand some quando vazia e mostra tom + link', () => {
+    expect(mount(AlertBand, { props: { items: [] } }).find('ul').exists()).toBe(false)
+    const w = mount(AlertBand, { props: { items: [{ id: 'a', tone: 'warn', text: '132 itens sem produto', to: '/produtos' }, { id: 'b', tone: 'info', text: 'sem link' }] } })
+    expect(w.findAll('li.warn a')[0]!.attributes('href')).toBe('/produtos')
+    expect(w.text()).toContain('sem link')
+  })
+  it('Tabs troca por clique e por setas', async () => {
+    const w = mount(Tabs, { props: { tabs: [{ id: 'a', label: 'A', count: 2 }, { id: 'b', label: 'B' }], label: 'Abas', modelValue: 'a', 'onUpdate:modelValue': (v: string) => w.setProps({ modelValue: v }) } })
+    expect(w.find('[aria-selected="true"]').text()).toContain('A')
+    await w.findAll('button')[1]!.trigger('click')
+    expect(w.find('[aria-selected="true"]').text()).toBe('B')
+    await w.find('[role="tablist"]').trigger('keydown', { key: 'ArrowRight' })
+    expect(w.find('[aria-selected="true"]').text()).toContain('A')
+  })
+})
