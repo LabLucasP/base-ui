@@ -1,7 +1,7 @@
 <!-- Copie esta seção para o AGENTS.md da app e troque o perfil. CLAUDE.md da app: uma linha, `@AGENTS.md`. -->
 ## Interface (padrão do homelab)
 
-- Regras: `homelab-ui/DESIGN.md`, na versão fixada em `package.json`. Leia antes de criar ou mudar uma tela.
+- Regras: `base-ui/DESIGN.md`, na versão fixada em `package.json`. Leia antes de criar ou mudar uma tela.
 - Perfil de cor: `PERFIL` (atributo `data-perfil` no `<html>`, aplicado pelo `AppShell`). Não crie cores, espaçamentos,
   sombras ou botões próprios: use os tokens e componentes do pacote.
 - Tela principal: só resumos e gráficos. Listas, tabelas, formulários e textos ficam em telas internas.

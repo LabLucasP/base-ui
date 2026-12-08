@@ -1,4 +1,4 @@
-# homelab-ui
+# base-ui
 
 Padrão visual e contratos comuns das apps do homelab: variáveis com perfis de cor, componentes Vue, formatadores,
 rótulos, IDs (`tag-xxxxxxxx`) e esquemas JSON (manifesto, health, widget, erro, audit).
@@ -9,7 +9,7 @@ Regras de uso: [DESIGN.md](DESIGN.md).
 **Nuxt**, em `nuxt.config.ts`:
 
 ```ts
-// package.json: "@homelab/ui": "github:LabLucasP/homelab-ui#v0.5.0"
+// package.json: "@homelab/ui": "github:LabLucasP/base-ui#v0.5.1"
 export default defineNuxtConfig({ extends: ['@homelab/ui/nuxt'] })
 ```
 
@@ -21,7 +21,7 @@ app: { head: { htmlAttrs: { 'data-perfil': 'rastreamento', lang: 'pt-BR' } } }
 
 Componentes, composables e CSS ficam disponíveis automaticamente. Com `nuxi dev`, a rota `/_ui` abre o playground; ela não existe no build de produção.
 
-**Vue + Vite** (sem Nuxt): em `package.json`, `"@homelab/ui": "github:LabLucasP/homelab-ui#v0.5.0"`, e:
+**Vue + Vite** (sem Nuxt): em `package.json`, `"@homelab/ui": "github:LabLucasP/base-ui#v0.5.1"`, e:
 
 ```ts
 import '@homelab/ui/css'

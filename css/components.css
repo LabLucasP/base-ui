@@ -1,4 +1,4 @@
-/* homelab-ui · components.css — estilos de todos os componentes, carregados junto com tokens/base/layout.
+/* base-ui · components.css — estilos de todos os componentes, carregados junto com tokens/base/layout.
  * Ficam numa folha global (e não no <style> do SFC) para chegarem antes do HTML: sem tela montada sem layout. */
 
 /* ---------- AppShell ---------- */

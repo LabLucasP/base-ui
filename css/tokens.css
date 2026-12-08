@@ -1,5 +1,5 @@
 /*
- * homelab-ui · tokens.css — FONTE ÚNICA das variáveis visuais do homelab.
+ * base-ui · tokens.css — FONTE ÚNICA das variáveis visuais do homelab.
  *
  * Uso: <html data-perfil="rastreamento">. O tema segue o sistema (prefers-color-scheme);
  * data-tema="claro|escuro" no <html> força um tema. Perfis só com tema escuro

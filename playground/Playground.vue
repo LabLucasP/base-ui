@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Playground (só desenvolvimento): todos os componentes e estados do homelab-ui, em todos os perfis e temas.
+// Playground (só desenvolvimento): todos os componentes e estados do base-ui, em todos os perfis e temas.
 // Vite: `npm run dev`. Nuxt (apps que estendem o layer): /_ui, só com `nuxi dev`.
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import {
@@ -162,7 +162,7 @@ const FORMATS: [string, string][] = [
 </script>
 
 <template>
-  <AppShell app-name="homelab-ui" :profile="profile" :nav="nav" :app-icon="icons.apps" rail-open-by-default>
+  <AppShell app-name="base-ui" :profile="profile" :nav="nav" :app-icon="icons.apps" rail-open-by-default>
     <template #topbar>
       <AppTopBar title="Playground" :icon="icons.apps">
         <template #filters>

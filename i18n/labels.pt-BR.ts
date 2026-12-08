@@ -23,7 +23,7 @@ export function label(domain: string, value: string | null | undefined): string 
   if (value === null || value === undefined || value === '') return ''
   const found = registry[domain]?.[value]
   if (found) return found
-  if ((import.meta as { env?: { DEV?: boolean } }).env?.DEV) console.warn(`[homelab-ui] rótulo ausente: ${domain}.${value}`)
+  if ((import.meta as { env?: { DEV?: boolean } }).env?.DEV) console.warn(`[base-ui] rótulo ausente: ${domain}.${value}`)
   return value
 }
 export const hasLabel = (domain: string, value: string) => Boolean(registry[domain]?.[value])

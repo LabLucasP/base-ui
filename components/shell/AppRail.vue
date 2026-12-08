@@ -15,7 +15,7 @@ const external = (to: string) => /^[a-z]+:\/\//i.test(to)
 const tagFor = (to: string) => (external(to) || typeof props.link === 'string' ? 'a' : props.link)
 const linkProps = (to: string) => (tagFor(to) === 'a' ? { href: to } : { to })
 if (typeof props.link === 'string' && props.link !== 'a') {
-  console.warn(`[homelab-ui] AppRail: passe o componente (ex.: NuxtLink importado de '#components'), não o texto "${props.link}". Usando <a>.`)
+  console.warn(`[base-ui] AppRail: passe o componente (ex.: NuxtLink importado de '#components'), não o texto "${props.link}". Usando <a>.`)
 }
 </script>
 

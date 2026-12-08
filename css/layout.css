@@ -1,4 +1,4 @@
-/* homelab-ui · layout.css — grade do AppShell e utilitários mínimos. */
+/* base-ui · layout.css — grade do AppShell e utilitários mínimos. */
 .hl-stack { display: flex; flex-direction: column; gap: var(--sp-4); }
 .hl-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
 .hl-spacer { flex: 1; }

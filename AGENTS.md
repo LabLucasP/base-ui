@@ -1,4 +1,4 @@
-# homelab-ui — instruções para agentes
+# base-ui — instruções para agentes
 
 Pacote compartilhado por todas as apps do homelab. Uma mudança aqui afeta cinco apps: mantenha compatibilidade
 dentro da versão maior e registre tudo no CHANGELOG.

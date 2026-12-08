@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.1 — 08/12/2026
+
+- Repositório público `LabLucasP/base-ui` (antes `homelab-ui`, privado). Dependência:
+  `"@homelab/ui": "github:LabLucasP/base-ui#v0.5.1"` (o nome do pacote não muda).
+- Estilos do layer Nuxt servidos em `/_base-ui/` (antes `/_homelab-ui/`).
+
 ## 0.5.0 — 08/12/2026
 
 - **Quebra:** em `contracts/id-tags.json`, o campo `app` de cada tag virou `dominio` (compras, financas, estoque, midia,
