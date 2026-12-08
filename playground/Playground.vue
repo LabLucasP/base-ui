@@ -67,7 +67,7 @@ async function ask(kind: 'simples' | 'perigo' | 'texto') {
   const ok = kind === 'perigo'
     ? await confirmAction('Excluir 3 lançamentos?', { text: 'Eles continuam no histórico de alterações e podem ser restaurados.', danger: true, confirmLabel: 'Excluir' })
     : kind === 'texto'
-      ? await confirmAction('Reiniciar a assistente?', { text: 'Todos os serviços param e voltam em 1 a 3 minutos. Conversas em andamento são interrompidas.' })
+      ? await confirmAction('Reiniciar o assistente?', { text: 'Todos os serviços param e voltam em 1 a 3 minutos. Conversas em andamento são interrompidas.' })
       : await confirmAction('Executar curadoria agora?')
   lastAnswer.value = ok ? 'Confirmou' : 'Cancelou'
 }

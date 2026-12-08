@@ -1,6 +1,6 @@
 import { reactive } from 'vue'
 
-/** Item do widget `media` (§7.5). Mesmo formato de /api/player/library do midia. */
+/** Item do widget `media`: um álbum, vídeo ou gravação, com capítulos opcionais. */
 export interface MediaItem {
   id: string; title: string; subtitle?: string; cover?: string; duration_s?: number
   src: string; mime?: string; chapters?: { start_s: number; title: string }[]; link?: string

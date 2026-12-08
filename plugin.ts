@@ -1,4 +1,4 @@
-// Porta Vue/Vite (app de mídia, assistente): app.use(HomelabUI) + import '@homelab/ui/css'.
+// Porta Vue/Vite (apps sem Nuxt): app.use(HomelabUI) + import '@homelab/ui/css'.
 import type { App } from 'vue'
 import * as ui from './index'
 const COMPONENTS = ['IconButton', 'ConfirmDialog', 'Drawer', 'DataTable', 'ToastHost', 'EmptyState', 'IdBadge', 'StatusBadge', 'Card', 'KpiCard', 'Sparkline',

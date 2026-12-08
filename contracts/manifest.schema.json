@@ -15,7 +15,7 @@
     "health": { "type": "string" },
     "api": { "type": "string" },
     "openapi": { "type": "string" },
-    "mcp": { "type": ["string", "null"], "description": "null quando a app não expõe MCP (ex.: assistente, D33)." },
+    "mcp": { "type": ["string", "null"], "description": "null quando a app não expõe MCP." },
     "widgets": { "type": "string" },
     "repository": { "type": "string" }
   },

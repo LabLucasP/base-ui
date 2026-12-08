@@ -1,200 +1,200 @@
 {
-  "$comment": "Registro global de tags de ID (D39: únicas em todo o homelab). Prefixos de segredo de token (gl_, pg_, ps_...) usam sublinhado e não entram aqui.",
+  "$comment": "Registro global de tags de ID: cada tag é única entre todas as apps que usam o pacote. \"dominio\" agrupa as tags por tipo de app (\"*\" = comum a todas). Prefixos de segredo de token usam sublinhado e não entram aqui.",
   "tags": {
     "aud": {
-      "app": "*",
+      "dominio": "*",
       "entity": "evento de audit"
     },
     "lot": {
-      "app": "*",
+      "dominio": "*",
       "entity": "lote"
     },
     "tok": {
-      "app": "*",
+      "dominio": "*",
       "entity": "registro de token"
     },
     "vis": {
-      "app": "*",
+      "dominio": "*",
       "entity": "visão salva"
     },
     "wdg": {
-      "app": "*",
+      "dominio": "*",
       "entity": "widget"
     },
     "req": {
-      "app": "*",
+      "dominio": "*",
       "entity": "requisição"
     },
     "rev": {
-      "app": "*",
+      "dominio": "*",
       "entity": "revisão"
     },
     "nf": {
-      "app": "compras",
+      "dominio": "compras",
       "entity": "nota (NFC-e)"
     },
     "nfi": {
-      "app": "compras",
+      "dominio": "compras",
       "entity": "item da nota"
     },
     "prd": {
-      "app": "compras",
+      "dominio": "compras",
       "entity": "produto"
     },
     "alt": {
-      "app": "compras",
+      "dominio": "compras",
       "entity": "alternativa"
     },
     "gct": {
-      "app": "compras",
+      "dominio": "compras",
       "entity": "categoria de compra"
     },
     "emi": {
-      "app": "compras",
+      "dominio": "compras",
       "entity": "emitente (estabelecimento)"
     },
     "grp": {
-      "app": "compras",
+      "dominio": "compras",
       "entity": "grupo de equivalência de produtos"
     },
     "map": {
-      "app": "compras",
+      "dominio": "compras",
       "entity": "mapeamento código do estabelecimento → produto"
     },
     "imp": {
-      "app": "compras",
+      "dominio": "compras",
       "entity": "tentativa de importação de nota"
     },
     "cmp": {
-      "app": "financas",
+      "dominio": "financas",
       "entity": "compromisso"
     },
     "lan": {
-      "app": "financas",
+      "dominio": "financas",
       "entity": "lançamento"
     },
     "crt": {
-      "app": "financas",
+      "dominio": "financas",
       "entity": "cartão"
     },
     "fat": {
-      "app": "financas",
+      "dominio": "financas",
       "entity": "fatura"
     },
     "ren": {
-      "app": "financas",
+      "dominio": "financas",
       "entity": "renda"
     },
     "inv": {
-      "app": "financas",
+      "dominio": "financas",
       "entity": "investimento"
     },
     "fct": {
-      "app": "financas",
+      "dominio": "financas",
       "entity": "categoria financeira"
     },
     "pc": {
-      "app": "estoque",
+      "dominio": "estoque",
       "entity": "peça"
     },
     "loc": {
-      "app": "estoque",
+      "dominio": "estoque",
       "entity": "local"
     },
     "est": {
-      "app": "estoque",
+      "dominio": "estoque",
       "entity": "item de estoque"
     },
     "mov": {
-      "app": "estoque",
+      "dominio": "estoque",
       "entity": "movimento"
     },
     "prj": {
-      "app": "estoque",
+      "dominio": "estoque",
       "entity": "projeto"
     },
     "pct": {
-      "app": "estoque",
+      "dominio": "estoque",
       "entity": "categoria de peça"
     },
     "mrc": {
-      "app": "estoque",
+      "dominio": "estoque",
       "entity": "marcador (tag)"
     },
     "fab": {
-      "app": "estoque",
+      "dominio": "estoque",
       "entity": "fabricante"
     },
     "frn": {
-      "app": "estoque",
+      "dominio": "estoque",
       "entity": "fornecedor"
     },
     "doc": {
-      "app": "estoque",
+      "dominio": "estoque",
       "entity": "documento"
     },
     "arq": {
-      "app": "estoque",
+      "dominio": "estoque",
       "entity": "arquivo"
     },
     "pdc": {
-      "app": "midia",
+      "dominio": "midia",
       "entity": "produção"
     },
     "fx": {
-      "app": "midia",
+      "dominio": "midia",
       "entity": "faixa"
     },
     "job": {
-      "app": "midia",
+      "dominio": "midia",
       "entity": "job"
     },
     "nch": {
-      "app": "midia",
+      "dominio": "midia",
       "entity": "nicho"
     },
     "can": {
-      "app": "midia",
+      "dominio": "midia",
       "entity": "canal"
     },
     "vid": {
-      "app": "midia",
+      "dominio": "midia",
       "entity": "vídeo publicado"
     },
     "snp": {
-      "app": "midia",
+      "dominio": "midia",
       "entity": "medição de métricas"
     },
     "avl": {
-      "app": "midia",
+      "dominio": "midia",
       "entity": "avaliação"
     },
     "reg": {
-      "app": "assistente",
+      "dominio": "assistente",
       "entity": "registro/memória"
     },
     "cnv": {
-      "app": "assistente",
+      "dominio": "assistente",
       "entity": "conversa"
     },
     "fal": {
-      "app": "assistente",
+      "dominio": "assistente",
       "entity": "fala"
     },
     "cur": {
-      "app": "assistente",
+      "dominio": "assistente",
       "entity": "curadoria"
     },
     "dcm": {
-      "app": "assistente",
+      "dominio": "assistente",
       "entity": "documento"
     },
     "app": {
-      "app": "painel",
+      "dominio": "painel",
       "entity": "app registrada"
     },
     "pnl": {
-      "app": "painel",
+      "dominio": "painel",
       "entity": "painel"
     }
   }

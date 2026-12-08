@@ -1,6 +1,6 @@
-"""IDs do homelab: `<tag>-<8 hexadecimais aleatórios>` (documento de padronização §4.6).
+"""IDs do homelab: `<tag>-<8 hexadecimais aleatórios>`.
 
-Cópia única para as apps Python (midia, assistente). Mesmos casos de teste de
+Cópia única para as apps em Python. Mesmos casos de teste de
 contracts/id-vectors.json. Não altere aqui sem alterar ids/ids.ts.
 """
 import re

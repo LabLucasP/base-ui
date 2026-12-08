@@ -1,8 +1,15 @@
 # Changelog
 
+## 0.5.0 — 08/12/2026
+
+- **Quebra:** em `contracts/id-tags.json`, o campo `app` de cada tag virou `dominio` (compras, financas, estoque, midia,
+  assistente, painel, `*`). A unicidade das tags não muda.
+- `AppRail`: sem endereço padrão para o painel agregador; o atalho só aparece com `hubUrl`.
+- Documentação, comentários e dados de exemplo genéricos; a pasta compilada `dist-catalog/` saiu do repositório.
+
 ## 0.4.3 — 08/12/2026
 
-- Tags de ID do app de compras: `grp` (grupo de equivalência), `map` (mapeamento de produto), `imp` (tentativa de importação).
+- Tags de ID do domínio de compras: `grp` (grupo de equivalência), `map` (mapeamento de produto), `imp` (tentativa de importação).
 
 ## 0.4.2 — 08/12/2026
 
@@ -22,7 +29,7 @@
 
 ## 0.4.0 — 08/12/2026
 
-Correções da primeira avaliação do playground e do protótipo do app de compras:
+Correções da primeira avaliação do playground e de um protótipo de app:
 
 - Dicas só existem enquanto aparecem: invisíveis, ainda ocupavam espaço e criavam **rolagem lateral** perto da borda.
   Na barra superior abrem para baixo e, nas ações à direita, crescem para a esquerda (`tooltipSide: 'baixo-esquerda'`).

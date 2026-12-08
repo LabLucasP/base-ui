@@ -1,5 +1,5 @@
 /**
- * IDs do homelab (§4.6 de documento de padronização): `<tag>-<8 hexadecimais aleatórios>`.
+ * IDs do homelab: `<tag>-<8 hexadecimais aleatórios>`.
  * Mesma construção do spt-report (`rpt-50c5c0eb`), com tag de 2–4 letras e novo sorteio em colisão.
  * Funciona no navegador e no Node 20+ (crypto.getRandomValues).
  */

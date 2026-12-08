@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Barras horizontais "top N" (composição). Base: Barras.vue da assistente.
+// Barras horizontais "top N" (composição).
 import { computed } from 'vue'
 import type { BarItem } from '../types'
 const props = withDefaults(defineProps<{ items: BarItem[]; max?: number; limit?: number }>(), { limit: 8 })

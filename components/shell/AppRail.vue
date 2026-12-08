@@ -6,7 +6,7 @@ import { onMounted, ref, type Component } from 'vue'
 import { icons } from '../../icons/icon-map'
 import type { NavItem } from '../types'
 const props = withDefaults(defineProps<{ items: NavItem[]; appName: string; appIcon?: Component; hubUrl?: string; link?: string | Component; defaultOpen?: boolean; storageKey?: string }>(), {
-  link: 'a', defaultOpen: false, hubUrl: 'http://painel.local', storageKey: 'hl-rail-open',
+  link: 'a', defaultOpen: false, storageKey: 'hl-rail-open',
 })
 const open = ref(props.defaultOpen)
 onMounted(() => { const saved = localStorage.getItem(props.storageKey); if (saved !== null) open.value = saved === '1' })
@@ -33,7 +33,7 @@ if (typeof props.link === 'string' && props.link !== 'a') {
       <span class="hl-rail-text">{{ item.label }}</span>
     </component>
     <span class="hl-rail-spacer" />
-    <a :href="hubUrl" class="hl-rail-item hl-rail-hub" :data-dica="open ? undefined : 'Apps do homelab'" data-lado="direita" aria-label="Apps do homelab">
+    <a v-if="hubUrl" :href="hubUrl" class="hl-rail-item hl-rail-hub" :data-dica="open ? undefined : 'Apps do homelab'" data-lado="direita" aria-label="Apps do homelab">
       <component :is="icons.apps" :size="20" aria-hidden="true" /><span class="hl-rail-text">Apps do homelab</span>
     </a>
     <button type="button" class="hl-rail-item hl-rail-toggle" :aria-label="open ? 'Recolher menu' : 'Expandir menu'"

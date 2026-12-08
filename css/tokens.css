@@ -7,7 +7,7 @@
  *
  * Regras (DESIGN.md):
  *  - Neutros, tipografia, espaço, raio e cores de ESTADO são comuns a todos os perfis.
- *    Exceção declarada: o perfil assistente (assistente) mantém os próprios neutros (D32).
+ *    Exceção declarada: o perfil assistente mantém os próprios neutros, sempre escuros.
  *  - O perfil só define acento, escalas de gráfico e o tom das superfícies escuras.
  *  - Nenhuma app define cor fora daqui.
  */
@@ -94,7 +94,7 @@
  *            --chart-1..8, --chart-seq-1..5, e no escuro o tom das superfícies.
  * ================================================================= */
 
-/* ---------- rastreamento · verde (app de compras, app financeiro, app de estoque) ---------- */
+/* ---------- rastreamento · verde (registro e controle: compras, finanças, estoque) ---------- */
 [data-perfil="rastreamento"] {
   --accent: #1d6048; --accent-strong: #154a37; --accent-soft: #e4efe8; --on-accent: #ffffff;
   --chart-1: #1d6048; --chart-2: #3b82c4; --chart-3: #c4732d; --chart-4: #8a5cc2;
@@ -118,7 +118,7 @@
   --chart-seq-1: #1a3329; --chart-seq-2: #22543f; --chart-seq-3: #2f7d5c; --chart-seq-4: #44a878; --chart-seq-5: #74d6a5;
 }
 
-/* ---------- entretenimento · azul (app de mídia) ---------- */
+/* ---------- entretenimento · azul (mídia, criação, consumo) ---------- */
 [data-perfil="entretenimento"] {
   --accent: #1d5fa8; --accent-strong: #164a84; --accent-soft: #e3edf8; --on-accent: #ffffff;
   --chart-1: #1d5fa8; --chart-2: #8a5cc2; --chart-3: #c4732d; --chart-4: #2a9d8f;
@@ -168,7 +168,7 @@
   --chart-seq-1: #3d1c28; --chart-seq-2: #6a2a42; --chart-seq-3: #a33d62; --chart-seq-4: #d65a85; --chart-seq-5: #ffa3bf;
 }
 
-/* ---------- sistema · grafite / cinza azulado (painel agregador) ---------- */
+/* ---------- sistema · grafite / cinza azulado (painel agregador e infraestrutura) ---------- */
 [data-perfil="sistema"] {
   --accent: #3b4f6b; --accent-strong: #2c3c52; --accent-soft: #e6ebf2; --on-accent: #ffffff;
   --chart-1: #3b4f6b; --chart-2: #3b82c4; --chart-3: #c4732d; --chart-4: #2a9d8f;
@@ -192,8 +192,8 @@
   --chart-seq-1: #252e3b; --chart-seq-2: #3a4757; --chart-seq-3: #566a82; --chart-seq-4: #7f95b1; --chart-seq-5: #c9d5e6;
 }
 
-/* ---------- assistente · violeta (assistente) — SÓ tema escuro, paleta atual da assistente (D32, D35) ---------- */
-/* html:root[...] vence :root[data-tema="escuro"] e o @media escuro: a assistente é sempre escura. */
+/* ---------- assistente · violeta (IA de conversa) — SÓ tema escuro ---------- */
+/* html:root[...] vence :root[data-tema="escuro"] e o @media escuro: o perfil assistente é sempre escuro. */
 html:root[data-perfil="assistente"] {
   color-scheme: dark;
   --bg: #0a0f1e; --surface: #121a2e; --surface-2: #1a2440; --border: #26324f; --grid: #222c47;

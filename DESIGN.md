@@ -1,7 +1,7 @@
 # DESIGN.md — regras visuais do homelab
 
 Fonte das regras para **pessoas e agentes** que criam ou mudam telas em qualquer app do homelab.
-Contexto e decisões: `o documento de padronização` (§5, §4.6, §7).
+Vale para todas as apps que usam o pacote, em Nuxt ou em Vue + Vite.
 
 ## 1. Princípios
 
@@ -14,8 +14,8 @@ Contexto e decisões: `o documento de padronização` (§5, §4.6, §7).
 ## 2. Cores e perfis
 
 - Use **só variáveis** de `css/tokens.css`: `--bg`, `--surface`, `--surface-2`, `--border`, `--text`, `--text-muted`, `--accent*`, `--chart-*`, `--danger|--warn|--ok|--info` (e `-soft`). Nenhum hex na app.
-- O perfil é o atributo `data-perfil` no `<html>` (o `AppShell` aplica): `rastreamento` (verde: app de compras, app financeiro, app de estoque), `entretenimento` (azul: app de mídia), `arquivos` (carmim: futuras), `assistente` (violeta, só escuro: assistente), `sistema` (grafite: Hub).
-- O tema segue o sistema; `data-tema="claro|escuro"` força. A assistente é sempre escura.
+- O perfil é o atributo `data-perfil` no `<html>` (o `AppShell` aplica): `rastreamento` (verde: registro e controle, como compras, finanças e estoque), `entretenimento` (azul: mídia e criação), `arquivos` (carmim: documentos e mídia guardada), `assistente` (violeta, só escuro: IA de conversa), `sistema` (grafite: painel agregador e infraestrutura).
+- O tema segue o sistema; `data-tema="claro|escuro"` força. O perfil `assistente` é sempre escuro.
 - Cor de estado sempre acompanhada de ícone ou texto (`StatusBadge`). O acento nunca indica estado.
 - Gráficos: `--chart-1..8` (categórica, começa no acento), `--chart-seq-1..5` (intensidade). Cor cadastrada pela pessoa (categoria) tem precedência.
 

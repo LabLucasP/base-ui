@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Colunas de série temporal com eixo, dica e foco por teclado. Base: Colunas.vue da assistente.
+// Colunas de série temporal com eixo, dica e foco por teclado.
 // Gráficos detalhados/customizáveis usam ECharts (D6); este é o leve da home.
 import { computed, ref } from 'vue'
 import type { ColumnItem } from '../types'

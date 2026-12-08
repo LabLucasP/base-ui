@@ -35,9 +35,9 @@ describe('componentes', () => {
     expect(w.text()).toContain('versão mais nova')
   })
   it('WidgetRenderer: link (atalho do Avaliar, D48)', () => {
-    const w = mount(WidgetRenderer, { props: { widget: { id: 'avaliar', title: 'Avaliar', type: 'link', data: { href: 'http://midia.local/avaliar', text: 'Abrir o modo Avaliar' } }, appName: 'app de mídia' } })
+    const w = mount(WidgetRenderer, { props: { widget: { id: 'avaliar', title: 'Avaliar', type: 'link', data: { href: 'http://midia.local/avaliar', text: 'Abrir o modo Avaliar' } }, appName: 'Mídia' } })
     expect(w.find('a.hl-widget-link').attributes('href')).toBe('http://midia.local/avaliar')
-    expect(w.text()).toContain('app de mídia · Avaliar')
+    expect(w.text()).toContain('Mídia · Avaliar')
   })
   it('ConfirmDialog resolve a promessa', async () => {
     const w = mount(ConfirmDialog, { attachTo: document.body })

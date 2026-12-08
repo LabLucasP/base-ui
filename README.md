@@ -2,14 +2,14 @@
 
 Padrão visual e contratos comuns das apps do homelab: variáveis com perfis de cor, componentes Vue, formatadores,
 rótulos, IDs (`tag-xxxxxxxx`) e esquemas JSON (manifesto, health, widget, erro, audit).
-Regras de uso: [DESIGN.md](DESIGN.md). Contexto: `o documento de padronização`.
+Regras de uso: [DESIGN.md](DESIGN.md).
 
 ## Usar
 
-**Nuxt** (app de compras, app financeiro, app de estoque, Hub), em `nuxt.config.ts`:
+**Nuxt**, em `nuxt.config.ts`:
 
 ```ts
-// package.json: "@homelab/ui": "github:LabLucasP/homelab-ui#v0.4.3"
+// package.json: "@homelab/ui": "github:LabLucasP/homelab-ui#v0.5.0"
 export default defineNuxtConfig({ extends: ['@homelab/ui/nuxt'] })
 ```
 
@@ -21,7 +21,7 @@ app: { head: { htmlAttrs: { 'data-perfil': 'rastreamento', lang: 'pt-BR' } } }
 
 Componentes, composables e CSS ficam disponíveis automaticamente. Com `nuxi dev`, a rota `/_ui` abre o playground; ela não existe no build de produção.
 
-**Vue + Vite** (app de mídia, assistente): em `package.json`, `"@homelab/ui": "github:LabLucasP/homelab-ui#v0.4.3"`, e:
+**Vue + Vite** (sem Nuxt): em `package.json`, `"@homelab/ui": "github:LabLucasP/homelab-ui#v0.5.0"`, e:
 
 ```ts
 import '@homelab/ui/css'
@@ -31,7 +31,7 @@ createApp(App).use(HomelabUI).mount('#app')
 
 E no `index.html`: `<html lang="pt-BR" data-perfil="entretenimento">`.
 
-**Python** (backends do app de mídia e da assistente): copie `python/homelab_ids.py` (os testes usam `contracts/id-vectors.json`).
+**Python** (backends em Python): copie `python/homelab_ids.py` (os testes usam `contracts/id-vectors.json`).
 
 ## Desenvolver
 

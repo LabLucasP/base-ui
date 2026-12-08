@@ -15,7 +15,7 @@ const valid = (id: string, data: unknown) => ajv.validate(`https://homelab/contr
 
 describe('contratos (§7.3)', () => {
   it('manifesto', () => {
-    expect(valid('manifest', { manifest_version: 1, id: 'estoque', name: 'app de estoque', description: 'Estoque', icon: 'cpu', profile: 'rastreamento', url: 'http://estoque.local', health: '/api/v1/health', mcp: '/mcp' })).toBe(true)
+    expect(valid('manifest', { manifest_version: 1, id: 'estoque', name: 'Estoque', description: 'Estoque de componentes', icon: 'cpu', profile: 'rastreamento', url: 'http://estoque.local', health: '/api/v1/health', mcp: '/mcp' })).toBe(true)
     expect(valid('manifest', { manifest_version: 1, id: 'x', name: 'X', description: '', icon: 'cpu', profile: 'roxo', url: 'http://x.local', health: '/h' })).toBe(false)
   })
   it('health com manutenção e reinício seguro', () => {
