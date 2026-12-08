@@ -39,6 +39,7 @@ E no `index.html`: `<html lang="pt-BR" data-perfil="entretenimento">`.
 npm install
 npm test               # vitest: IDs, formatadores, contratos, contraste AA dos perfis, componentes
 npm run typecheck
+APP_URL=http://localhost:3300 APP_PAGES="/,/notas" npm run test:app   # mesmo teste contra uma app rodando
 npm run test:visual    # Playwright com o Chrome da máquina: rolagem lateral, dicas, Drawer (390 e 1366 px)
 npm run dev            # playground (só desenvolvimento) em http://localhost:5180 (?perfil=assistente&tema=escuro)
 cd python && python3 -m unittest

@@ -39,7 +39,8 @@
     "test:watch": "vitest",
     "typecheck": "vue-tsc --noEmit -p tsconfig.json",
     "dev": "vite --config vite.playground.config.ts",
-    "test:visual": "playwright test"
+    "test:visual": "playwright test",
+    "test:app": "playwright test -c playwright.apps.config.ts"
   },
   "peerDependencies": {
     "@lucide/vue": ">=1.30.0",
