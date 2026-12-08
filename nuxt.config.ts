@@ -1,4 +1,4 @@
-// Porta Nuxt (layer): package.json "@homelab/ui": "github:LabLucasP/base-ui#v0.5.1" + extends: ['@homelab/ui/nuxt'].
+// Porta Nuxt (layer): package.json "@homelab/ui": "github:LabLucasP/base-ui#v0.5.2" + extends: ['@homelab/ui/nuxt'].
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 const here = (p: string) => fileURLToPath(new URL(p, import.meta.url))
@@ -11,7 +11,13 @@ export default defineNuxtConfig({
   // auto-imports, antes de qualquer `exclude`; palavras do CSS (`@media`, `relative`, `h`…) viravam
   // `import { … }` no topo do CSS, o navegador descartava o primeiro bloco e a página piscava sem estilo.
   // Estático, o CSS chega intacto antes do primeiro desenho, no dev e em produção.
-  nitro: { publicAssets: [{ dir: here('./css'), baseURL: '/_base-ui', maxAge: 60 * 60 * 24 * 30 }] },
+  nitro: {
+    publicAssets: [{ dir: here('./css'), baseURL: '/_base-ui', maxAge: 60 * 60 * 24 * 30 }],
+    // O pacote é TypeScript sem build: no servidor (Nitro), transpilar e embutir no bundle. Por padrão o Nitro
+    // ignora tudo em node_modules e, em produção, o Node tentaria carregar os .ts direto.
+    esbuild: { options: { exclude: [/node_modules[\\/](?!@homelab[\\/]ui[\\/])/] } },
+    externals: { inline: ['@homelab/ui'] },
+  },
   app: { head: { link: STYLES.map((n) => ({ rel: 'stylesheet', href: `/_base-ui/${n}.css?v=${version}` })) } },
   components: [{ path: here('./components'), pathPrefix: false, extensions: ['vue'] }],
   imports: { dirs: [here('./composables'), here('./i18n'), here('./icons'), here('./ids')] },

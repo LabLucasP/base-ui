@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.2 — 08/12/2026
+
+- Layer Nuxt: o servidor (Nitro) transpila e embute `@homelab/ui` no bundle (`externals.inline`). Sem isso, importar
+  `@homelab/ui/ids` no servidor de uma app quebrava o build (TypeScript em `node_modules`) e, em produção, o Node
+  tentaria carregar `.ts` direto. A app precisa **estender** o layer (`extends: ['@homelab/ui/nuxt']`): o Nuxt só
+  transpila pacotes de `node_modules` que são layers.
+
 ## 0.5.1 — 08/12/2026
 
 - Repositório público `LabLucasP/base-ui` (antes `homelab-ui`, privado). Dependência:
