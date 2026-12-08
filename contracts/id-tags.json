@@ -53,6 +53,18 @@
       "app": "compras",
       "entity": "emitente (estabelecimento)"
     },
+    "grp": {
+      "app": "compras",
+      "entity": "grupo de equivalência de produtos"
+    },
+    "map": {
+      "app": "compras",
+      "entity": "mapeamento código do estabelecimento → produto"
+    },
+    "imp": {
+      "app": "compras",
+      "entity": "tentativa de importação de nota"
+    },
     "cmp": {
       "app": "financas",
       "entity": "compromisso"

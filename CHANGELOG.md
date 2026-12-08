@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.3 — 08/12/2026
+
+- Tags de ID do app de compras: `grp` (grupo de equivalência), `map` (mapeamento de produto), `imp` (tentativa de importação).
+
 ## 0.4.2 — 08/12/2026
 
 - **Correção real da tela sem estilo no `nuxt dev`** (a 0.4.1 não resolvia): num layer em `node_modules`, o Nuxt inclui
