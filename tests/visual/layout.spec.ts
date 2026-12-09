@@ -48,6 +48,34 @@ test('DetailDialog aberto rola até o fim e não corta a tabela de itens', async
   await expect(corpo.getByText('Fim da lista de itens')).toBeInViewport()
 })
 
+test('DetailDialog com altura fixa: trocar de aba não muda o tamanho, e as abas ficam fora da rolagem', async ({ page }) => {
+  await page.goto('/?detalhe')
+  const dialogo = page.locator('.hl-detail')
+  const antes = await dialogo.boundingBox()
+  await expect(page.locator('.hl-detail-tabs .hl-tabs')).toBeVisible()
+  await page.locator('.hl-detail-tabs button', { hasText: 'Aba curta' }).click()
+  await expect(page.locator('.hl-detail .body')).toContainText('mesma altura')
+  const depois = await dialogo.boundingBox()
+  expect(Math.round(depois!.height)).toBe(Math.round(antes!.height))
+  expect(Math.round(depois!.width)).toBe(Math.round(antes!.width))
+})
+
+test('DetailDialog com altura fixa ocupa a tela inteira no celular', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'só no celular')
+  await page.goto('/?detalhe')
+  const caixa = await page.locator('.hl-detail').boundingBox()
+  expect(Math.round(caixa!.height)).toBe(page.viewportSize()!.height)
+})
+
+test('Tile: ícone em SVG vira máscara e a grade não alarga a página', async ({ page }) => {
+  await page.goto('/#tiles')
+  const mascara = page.locator('.hl-tile-mask').first()
+  await expect(mascara).toBeVisible()
+  const css = await mascara.evaluate((el) => getComputedStyle(el).getPropertyValue('--tile-icon'))
+  expect(css).toContain('data:image/svg+xml')
+  await semRolagemLateral(page)
+})
+
 test('KPIs dentro do DetailDialog ficam em 2 colunas no celular', async ({ page, isMobile }) => {
   test.skip(!isMobile, 'só no celular')
   await page.goto('/?detalhe')

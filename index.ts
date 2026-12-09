@@ -4,6 +4,7 @@ export { default as ConfirmDialog } from './components/actions/ConfirmDialog.vue
 export { default as ToastHost } from './components/actions/ToastHost.vue'
 export { default as Drawer } from './components/actions/Drawer.vue'
 export { default as DetailDialog } from './components/actions/DetailDialog.vue'
+export { default as Tile } from './components/actions/Tile.vue'
 export { default as ThemePicker } from './components/actions/ThemePicker.vue'
 export { default as DataTable } from './components/data/DataTable.vue'
 export { default as AlertBand } from './components/data/AlertBand.vue'

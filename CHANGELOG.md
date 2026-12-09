@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.8.0 — 09/12/2026
+
+- `DetailDialog`: prop `height` (ex.: `'86vh'`) fixa a altura — o diálogo não muda de tamanho ao trocar de aba — e slot
+  `tabs`, fixo entre o título e o corpo (só o corpo rola). Para detalhes em que cada aba troca o conteúdo inteiro.
+- `Tile` + grade `.hl-tiles`: botão grande de navegação (ícone, título, contagem), para escolher antes de uma lista
+  (ex.: categorias). O ícone pode ser um componente ou um SVG em texto (`iconSvg`), desenhado como máscara na cor do tema:
+  nada do SVG é inserido como HTML.
+- Porta Vue/Vite: `DetailDialog` passa a ser registrado pelo plugin (faltava).
+- No celular, o `DetailDialog` com `height` continua ocupando a tela inteira.
+
 ## 0.7.5 — 08/12/2026
 
 - `id-tags.json`: novas tags do domínio `estoque` — `sld`, `cnt`, `pit`, `rsv`, `cam`, `eqv`, `esp`, `ref`, `pin`, `trf`, `tsa`, `tra`.

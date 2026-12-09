@@ -4,7 +4,7 @@
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import {
   AppShell, AppTopBar, IconButton, StatusBadge, IdBadge, EmptyState, Card, KpiCard, Sparkline, BarList, ColumnChart, Meter,
-  WidgetRenderer, MediaPlayer, DataTable, DetailDialog, ThemePicker, AlertBand, Tabs, EChart, type Column, type AlertItem, icons, toast, confirmAction, money, moneyCompact, month, date, dateTimeShort, relative, percent,
+  WidgetRenderer, MediaPlayer, DataTable, DetailDialog, Tile, ThemePicker, AlertBand, Tabs, EChart, type Column, type AlertItem, icons, toast, confirmAction, money, moneyCompact, month, date, dateTimeShort, relative, percent,
   change, duration, number, newId, label, registerLabels, PROFILES, type Profile, type Widget, type NavItem, type IconAction,
 } from '../index'
 import type { MediaItem } from '../composables/useMedia'
@@ -30,7 +30,7 @@ const SECTIONS = [
   ['cores', 'Cores', icons.view], ['tipografia', 'Tipografia', icons.list], ['botoes', 'Botões', icons.add],
   ['icones', 'Ícones', icons.apps], ['formularios', 'Formulários', icons.edit], ['feedback', 'Avisos e diálogos', icons.notifications],
   ['estados', 'Estados e IDs', icons.history], ['kpis', 'KPIs e cards', icons.dashboard], ['graficos', 'Gráficos', icons.explore],
-  ['tabelas', 'Tabelas e detalhe', icons.receipt], ['analise', 'Alertas, abas e ECharts', icons.explore], ['widgets', 'Widgets', icons.open], ['formatos', 'Formatos', icons.filter],
+  ['tabelas', 'Tabelas e detalhe', icons.receipt], ['tiles', 'Botões grandes', icons.apps], ['analise', 'Alertas, abas e ECharts', icons.explore], ['widgets', 'Widgets', icons.open], ['formatos', 'Formatos', icons.filter],
 ] as const
 const current = ref('cores')
 const nav = computed<NavItem[]>(() => SECTIONS.map(([id, text, icon]) => ({ to: `#${id}`, label: text, icon, active: current.value === id })))
@@ -113,6 +113,10 @@ const noteRows = [
   { id: 'nf-5d0c3a9e', issuer: 'Hortifruti Exemplo', issued_at: '2026-09-28', items: 17, total: 8712, status: 'pending' },
 ]
 const selectedNote = ref<(typeof noteRows)[number] | null>(null)
+const detailTab = ref('itens')
+const detailTabs = [{ id: 'itens', label: 'Itens', count: 30 }, { id: 'curta', label: 'Aba curta' }]
+// Ícone em SVG como texto (como as apps guardam no banco): desenhado como máscara pelo Tile.
+const sampleSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 24h6l2.5-7 5 14 5-14 5 14 5-14 5 14 2.5-7h6"/></svg>'
 const itemColumns: Column[] = [{ key: 'descricao', label: 'Descrição', primary: true }, { key: 'qtd', label: 'Qtd.', numeric: true, width: '70px' }, { key: 'total', label: 'Total', numeric: true, width: '110px' }]
 const itemRows = Array.from({ length: 30 }, (_, i) => ({ id: `nfi-${(i + 1).toString(16).padStart(8, '0')}`, descricao: `Item fictício ${i + 1}`, qtd: (i % 4) + 1, total: 199 * (i + 3) }))
 // ---------- alertas, abas, ECharts ----------
@@ -365,9 +369,11 @@ const FORMATS: [string, string][] = [
         <template #cell-acao><IconButton :icon="icons.refresh" label="Reimportar esta nota na SEFAZ" size="sm" @click.stop="toast('Reimportação simulada')" /></template>
       </DataTable>
       <DataTable :columns="noteColumns" :rows="[]" row-key="id" empty-text="Nenhuma nota no período" />
-      <DetailDialog :open="!!selectedNote" :title="selectedNote?.issuer ?? ''" :subtitle="selectedNote ? `${date(selectedNote.issued_at + 'T12:00:00')} · ${money(selectedNote.total)}` : ''" @close="selectedNote = null">
+      <DetailDialog :open="!!selectedNote" height="86vh" :title="selectedNote?.issuer ?? ''" :subtitle="selectedNote ? `${date(selectedNote.issued_at + 'T12:00:00')} · ${money(selectedNote.total)}` : ''" @close="selectedNote = null">
         <template #actions><IconButton :icon="icons.refresh" label="Atualizar nota" variant="ghost" tooltip-side="baixo" /></template>
-        <template v-if="selectedNote">
+        <template #tabs><Tabs v-model="detailTab" :tabs="detailTabs" label="Detalhe da nota" /></template>
+        <p v-if="selectedNote && detailTab === 'curta'" class="muted">Aba com pouco conteúdo: o diálogo mantém a mesma altura.</p>
+        <template v-else-if="selectedNote">
           <div class="hl-cluster"><StatusBadge :value="selectedNote.status" /><IdBadge :id="selectedNote.id" /></div>
           <div class="hl-grid">
             <KpiCard label="Total" :value="money(selectedNote.total)" />
@@ -381,6 +387,16 @@ const FORMATS: [string, string][] = [
           <p class="muted">Fim da lista de itens (30 linhas fictícias: o painel precisa rolar até aqui).</p>
         </template>
       </DetailDialog>
+    </section>
+
+    <section id="tiles" class="pg-section">
+      <h2>Botões grandes <small class="muted">(Tile: escolha antes de uma lista, ex.: categorias)</small></h2>
+      <div class="hl-tiles">
+        <Tile title="Resistores" :icon-svg="sampleSvg" :count="71" hint="peças" to="#tiles" />
+        <Tile title="Circuitos integrados — analógicos e especiais" :icon="icons.dashboard" :count="6" hint="peças" to="#tiles" />
+        <Tile title="Sem ícone" :count="0" hint="peças" @click="toast('Tile como botão')" />
+        <Tile title="Ver lista completa" :icon="icons.list" @click="toast('Tile como botão')" />
+      </div>
     </section>
 
     <section id="analise" class="pg-section">

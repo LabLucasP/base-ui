@@ -82,3 +82,16 @@ Padrão: segue o sistema. A escolha (sistema · claro · escuro) fica no `localS
 `<head>` antes do primeiro desenho (sem piscar). O menu lateral tem o atalho (alterna os três); a tela de ajustes de
 cada app mostra o **`ThemePicker`** — no celular o atalho do menu não aparece, então o ajuste precisa existir.
 Perfis só escuros (assistente) ignoram a escolha. Em código: `useTheme()` → `{ theme, setTheme, cycleTheme }`.
+
+## Detalhe com abas e altura fixa (0.8)
+
+Quando o detalhe tem abas que trocam o conteúdo inteiro (visão geral, técnico, histórico…), passe `height` ao
+`DetailDialog` (padrão das apps: `'86vh'`) e ponha as `Tabs` no slot `tabs`: as abas ficam fixas sob o título, só o
+corpo rola e o diálogo mantém o mesmo tamanho em todas as abas. A primeira aba é a visão geral do item; números grandes
+(`KpiCard`) só nela, nunca acima das abas.
+
+## Botões grandes de navegação (0.8)
+
+`Tile` dentro de `.hl-tiles`: para escolher um grupo antes de uma lista (ex.: categorias de peças). Ícone, título e
+contagem; a lista completa fica num botão da barra do topo. Ícone em SVG guardado pela app (`iconSvg`): monocromático,
+`viewBox="0 0 48 48"`, traço opaco sobre fundo transparente — o `Tile` o desenha como máscara na cor do perfil.

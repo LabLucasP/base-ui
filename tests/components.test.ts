@@ -7,10 +7,29 @@ import IdBadge from '../components/data/IdBadge.vue'
 import StatusBadge from '../components/data/StatusBadge.vue'
 import WidgetRenderer from '../components/widgets/WidgetRenderer.vue'
 import ConfirmDialog from '../components/actions/ConfirmDialog.vue'
+import Tile from '../components/actions/Tile.vue'
+import DetailDialog from '../components/actions/DetailDialog.vue'
 import { confirmAction, answerConfirm } from '../composables/useConfirm'
 import { registerLabels } from '../i18n/labels.pt-BR'
 
 describe('componentes', () => {
+  it('Tile: SVG em texto vira máscara (nunca HTML), com link ou botão', () => {
+    const svg = '<svg viewBox="0 0 48 48"><script>alert(1)</script><path d="M1 1h2"/></svg>'
+    const w = mount(Tile, { props: { title: 'Resistores', iconSvg: svg, count: 71, hint: 'peças', to: '/pecas?categoria=x' } })
+    expect(w.element.tagName).toBe('A'); expect(w.attributes('href')).toBe('/pecas?categoria=x')
+    expect(w.find('script').exists()).toBe(false)
+    expect(w.find('.hl-tile-mask').attributes('style')).toContain('data:image/svg+xml,%3Csvg')
+    expect(w.text()).toContain('71 peças')
+    const b = mount(Tile, { props: { title: 'Lista' } })
+    expect(b.element.tagName).toBe('BUTTON'); expect(b.find('.hl-tile-icon').exists()).toBe(false)
+  })
+  it('DetailDialog: altura fixa e abas fora do corpo', () => {
+    const w = mount(DetailDialog, { props: { open: true, title: 'Peça', height: '86vh' }, slots: { tabs: '<div class="abas" />', default: '<p>corpo</p>' }, global: { stubs: { teleport: true } } })
+    expect(w.find('.hl-detail').classes()).toContain('fixed')
+    expect(w.find('.hl-detail').attributes('style')).toContain('--detail-h: 86vh')
+    expect(w.find('.hl-detail-tabs .abas').exists()).toBe(true)
+    expect(w.find('.body .abas').exists()).toBe(false)
+  })
   it('IconButton: rótulo vira aria-label e dica; sem texto visível', () => {
     const w = mount(IconButton, { props: { icon: Plus, label: 'Nova peça' } })
     expect(w.attributes('aria-label')).toBe('Nova peça')
