@@ -93,6 +93,14 @@
       "dominio": "financas",
       "entity": "categoria financeira"
     },
+    "pgm": {
+      "dominio": "financas",
+      "entity": "pagamento marcado"
+    },
+    "ori": {
+      "dominio": "financas",
+      "entity": "origem de importação"
+    },
     "pc": {
       "dominio": "estoque",
       "entity": "peça"

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.1 — 09/12/2026
+
+- `id-tags.json`: novas tags do domínio `financas` — `pgm` (pagamento marcado) e `ori` (origem de importação).
+
 ## 0.8.0 — 09/12/2026
 
 - `DetailDialog`: prop `height` (ex.: `'86vh'`) fixa a altura — o diálogo não muda de tamanho ao trocar de aba — e slot
