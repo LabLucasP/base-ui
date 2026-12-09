@@ -196,6 +196,54 @@
     "pnl": {
       "dominio": "painel",
       "entity": "painel"
+    },
+    "sld": {
+      "dominio": "estoque",
+      "entity": "saldo (item × local)"
+    },
+    "cnt": {
+      "dominio": "estoque",
+      "entity": "contagem de estoque"
+    },
+    "pit": {
+      "dominio": "estoque",
+      "entity": "item de projeto"
+    },
+    "rsv": {
+      "dominio": "estoque",
+      "entity": "reserva de projeto"
+    },
+    "cam": {
+      "dominio": "estoque",
+      "entity": "item a caminho"
+    },
+    "eqv": {
+      "dominio": "estoque",
+      "entity": "equivalência de peça"
+    },
+    "esp": {
+      "dominio": "estoque",
+      "entity": "especificação técnica"
+    },
+    "ref": {
+      "dominio": "estoque",
+      "entity": "referência externa (loja)"
+    },
+    "pin": {
+      "dominio": "estoque",
+      "entity": "pino (pinagem)"
+    },
+    "trf": {
+      "dominio": "estoque",
+      "entity": "transformação de estoque"
+    },
+    "tsa": {
+      "dominio": "estoque",
+      "entity": "saída de transformação"
+    },
+    "tra": {
+      "dominio": "estoque",
+      "entity": "transferência entre locais"
     }
   }
 }
